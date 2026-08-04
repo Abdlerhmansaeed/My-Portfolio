@@ -162,6 +162,8 @@ export const projects = [
   {
     title: "Flowery E-Com",
     category: "Mobile Apps" as ProjectCategory,
+    image: AppImages.flawaryImages[0],
+    screenshots: AppImages.flawaryImages,
     description:
       "Multi-category shopping application featuring product filters, reviews, and a interactive shopping cart. Built with Clean Architecture, Repository Pattern, Hive local storage, and Google Maps integration.",
     tags: ["Flutter", "Clean Architecture", "Repository Pattern", "Hive DB", "Google Maps"],

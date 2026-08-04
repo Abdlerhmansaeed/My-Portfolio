@@ -13,4 +13,10 @@ export class AppImages {
     "/assets/images/fitness/super-fitness-8.png",
     "/assets/images/fitness/super-fitness-9.png",
   ];
+
+  static flawaryImages = [
+    "/assets/images/falwary/Flawory_ecm1.png",
+    "/assets/images/falwary/Flawory_ecm2.png",
+    "/assets/images/falwary/Flawory_ecm3.png",
+  ];
 }
