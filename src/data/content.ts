@@ -183,6 +183,8 @@ export const projects = [
   {
     title: "Online Exam App",
     category: "Mobile Apps" as ProjectCategory,
+    image: AppImages.quizAppScreenshots[0],
+    screenshots: AppImages.quizAppScreenshots,
     description:
       "Mobile examination platform featuring account management and test history tracking. Integrated Cubit for state management and Hive for local storage.",
     tags: ["Flutter", "Cubit", "Hive DB", "Account Management", "Exam System"],

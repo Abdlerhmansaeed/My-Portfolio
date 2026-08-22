@@ -19,4 +19,28 @@ export class AppImages {
     "/assets/images/falwary/Flawory_ecm2.png",
     "/assets/images/falwary/Flawory_ecm3.png",
   ];
+
+  static quizAppScreenshots = [
+    "/assets/images/quiz_app/IMG-20250601-WA0034.jpg",
+    "/assets/images/quiz_app/IMG-20250601-WA0035.jpg",
+    "/assets/images/quiz_app/IMG-20250601-WA0036.jpg",
+    "/assets/images/quiz_app/IMG-20250601-WA0037.jpg",
+    "/assets/images/quiz_app/IMG-20250601-WA0038.jpg",
+    "/assets/images/quiz_app/IMG-20250601-WA0039.jpg",
+    "/assets/images/quiz_app/IMG-20250601-WA0040.jpg",
+    "/assets/images/quiz_app/IMG-20250601-WA0041.jpg",
+    "/assets/images/quiz_app/IMG-20250601-WA0042.jpg",
+    "/assets/images/quiz_app/IMG-20250601-WA0043.jpg",
+    "/assets/images/quiz_app/IMG-20250601-WA0044.jpg",
+    "/assets/images/quiz_app/IMG-20250601-WA0045.jpg",
+    "/assets/images/quiz_app/IMG-20250601-WA0046.jpg",
+    "/assets/images/quiz_app/IMG-20250601-WA0047.jpg",
+    "/assets/images/quiz_app/IMG-20250601-WA0048.jpg",
+    "/assets/images/quiz_app/IMG-20250601-WA0049.jpg",
+    "/assets/images/quiz_app/IMG-20250601-WA0050.jpg",
+    "/assets/images/quiz_app/IMG-20250601-WA0051.jpg",
+    "/assets/images/quiz_app/IMG-20250601-WA0052.jpg",
+    "/assets/images/quiz_app/IMG-20250601-WA0053.jpg",
+    "/assets/images/quiz_app/IMG-20250601-WA0054.jpg",
+  ];
 }
