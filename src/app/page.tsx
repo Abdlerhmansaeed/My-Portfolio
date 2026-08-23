@@ -24,6 +24,7 @@ const serviceIcons: Record<string, React.ComponentType<{ className?: string }>> 
 
 import { SectionHeading } from "../components/section-heading";
 import { ThemeToggle } from "../components/theme-toggle";
+import { ImageLightbox } from "../components/image-lightbox";
 import { AppImages } from "../data/images";
 import {
   blogPosts,
@@ -65,7 +66,17 @@ const gradientClasses = [
 
 export default function Home() {
   const [filter, setFilter] = useState<ProjectCategory | "All">("All");
-  const [activeImage, setActiveImage] = useState<string | null>(null);
+  const [lightboxState, setLightboxState] = useState<{
+    isOpen: boolean;
+    images: string[];
+    initialIndex: number;
+    title: string;
+  }>({
+    isOpen: false,
+    images: [],
+    initialIndex: 0,
+    title: "",
+  });
   const [selectedProject, setSelectedProject] = useState<(typeof projects)[number] | null>(null);
   const [formStatus, setFormStatus] = useState<"idle" | "sending" | "sent" | "error">(
     "idle",
@@ -643,8 +654,11 @@ export default function Home() {
             {selectedProject.screenshots && selectedProject.screenshots.length > 0 && (
               <div className="space-y-3">
                 <div className="flex items-center justify-between text-xs uppercase tracking-wider text-neutral-400">
-                  <span>Product Showcase & Screenshots ({selectedProject.screenshots.length})</span>
-                  <span className="text-neutral-500">Click image to expand</span>
+                  <span className="flex items-center gap-2">
+                    <span className="h-2 w-2 rounded-full bg-white animate-pulse" />
+                    Product Showcase & Screenshots ({selectedProject.screenshots.length})
+                  </span>
+                  <span className="text-neutral-400 font-medium">Click to expand 🔍</span>
                 </div>
                 <Swiper
                   modules={[Navigation, Pagination]}
@@ -653,15 +667,22 @@ export default function Home() {
                   navigation
                   pagination={{ clickable: true }}
                   breakpoints={{
-                    640: { slidesPerView: selectedProject.screenshots.length > 1 ? 1.5 : 1 },
+                    640: { slidesPerView: selectedProject.screenshots.length > 1 ? 1.4 : 1 },
                   }}
-                  className="!pb-10"
+                  className="!pb-12"
                 >
                   {selectedProject.screenshots.map((img, idx) => (
                     <SwiperSlide key={img}>
                       <div
-                        onClick={() => setActiveImage(img)}
-                        className="group relative aspect-[16/9] w-full cursor-pointer overflow-hidden rounded-2xl bg-neutral-950 border border-white/10 transition hover:border-white/30"
+                        onClick={() =>
+                          setLightboxState({
+                            isOpen: true,
+                            images: selectedProject.screenshots || [],
+                            initialIndex: idx,
+                            title: selectedProject.title,
+                          })
+                        }
+                        className="group relative aspect-[16/9] w-full cursor-pointer overflow-hidden rounded-2xl bg-neutral-950/80 border border-white/10 transition duration-300 hover:border-white/40 hover:shadow-2xl"
                       >
                         <Image
                           src={img}
@@ -669,9 +690,10 @@ export default function Home() {
                           fill
                           className="object-contain p-2 transition duration-500 group-hover:scale-105"
                         />
-                        <div className="absolute inset-0 flex items-center justify-center bg-black/40 opacity-0 transition duration-300 group-hover:opacity-100 backdrop-blur-xs">
-                          <span className="rounded-full bg-white/20 px-4 py-2 text-xs font-semibold text-white backdrop-blur-md">
-                            Click to expand full screen 🔍
+                        <div className="absolute inset-0 flex items-center justify-center bg-black/50 opacity-0 transition duration-300 group-hover:opacity-100 backdrop-blur-xs">
+                          <span className="flex items-center gap-2 rounded-full border border-white/30 bg-white/20 px-4 py-2 text-xs font-semibold text-white shadow-xl backdrop-blur-md transition group-hover:scale-105">
+                            <span>Expand Fullscreen</span>
+                            <span>🔍</span>
                           </span>
                         </div>
                       </div>
@@ -729,34 +751,19 @@ export default function Home() {
         </motion.div>
       )}
 
-      {activeImage && (
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          className="fixed inset-0 z-[110] flex items-center justify-center bg-black/90 p-4 backdrop-blur-xl"
-          onClick={() => setActiveImage(null)}
-        >
-          <button
-            onClick={() => setActiveImage(null)}
-            className="absolute top-6 right-6 flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-white/10 text-lg font-bold text-white shadow-2xl transition hover:scale-110 hover:bg-white/20"
-          >
-            ✕
-          </button>
-          <div
-            className="relative w-[92vw] max-w-6xl overflow-hidden rounded-3xl border border-white/20 bg-neutral-950 p-3 sm:p-5 shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="relative aspect-[16/9] w-full max-h-[80vh]">
-              <Image
-                src={activeImage}
-                alt="Full Screen Preview"
-                fill
-                className="object-contain"
-              />
-            </div>
-          </div>
-        </motion.div>
+      {lightboxState.isOpen && lightboxState.images && lightboxState.images.length > 0 && (
+        <ImageLightbox
+          isOpen={lightboxState.isOpen}
+          images={lightboxState.images}
+          initialIndex={lightboxState.initialIndex}
+          title={lightboxState.title}
+          onClose={() =>
+            setLightboxState((prev) => ({
+              ...prev,
+              isOpen: false,
+            }))
+          }
+        />
       )}
     </div>
   );
