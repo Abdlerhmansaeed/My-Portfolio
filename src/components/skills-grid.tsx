@@ -187,55 +187,55 @@ export function SkillsGrid() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: catIdx * 0.08 }}
-            className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-white/10 bg-neutral-950/70 p-6 sm:p-8 shadow-xl backdrop-blur-xl transition duration-500 hover:border-white/25 hover:shadow-2xl"
+            className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-white/10 bg-neutral-950/70 p-5 sm:p-8 shadow-xl backdrop-blur-xl transition duration-500 hover:border-white/25 hover:shadow-2xl"
           >
-            {/* Ambient Background Glow on Hover */}
-            <div className="absolute -right-16 -top-16 h-40 w-40 rounded-full bg-white/[0.03] blur-2xl transition duration-500 group-hover:bg-white/[0.06]" />
+            {/* Ambient Background Glow on Hover (Disabled on mobile) */}
+            <div className="hidden md:block absolute -right-16 -top-16 h-40 w-40 rounded-full bg-white/[0.03] blur-2xl transition duration-500 group-hover:bg-white/[0.06]" />
 
             <div>
               {/* Category Header */}
-              <div className="mb-6 flex items-center justify-between border-b border-white/10 pb-4">
-                <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-white shadow-inner">
-                    <CategoryIcon className="h-5 w-5 text-neutral-200" />
+              <div className="mb-5 sm:mb-6 flex items-center justify-between border-b border-white/10 pb-3.5 sm:pb-4">
+                <div className="flex items-center gap-2.5 sm:gap-3">
+                  <div className="flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-white shadow-inner">
+                    <CategoryIcon className="h-4 w-4 sm:h-5 sm:w-5 text-neutral-200" />
                   </div>
                   <div>
-                    <h3 className="text-lg font-semibold text-white">{category.title}</h3>
+                    <h3 className="text-base sm:text-lg font-semibold text-white">{category.title}</h3>
                   </div>
                 </div>
 
-                <span className="rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-[11px] font-medium text-neutral-400">
+                <span className="rounded-full border border-white/10 bg-white/5 px-2.5 py-0.5 sm:py-1 text-[10px] sm:text-[11px] font-medium text-neutral-400">
                   {category.categoryBadge}
                 </span>
               </div>
 
               {/* Skills Item List */}
-              <div className="space-y-4">
+              <div className="space-y-3 sm:space-y-4">
                 {category.items.map((skill) => {
                   const ItemIcon = skill.icon;
                   return (
                     <div
                       key={skill.name}
-                      className="group/item rounded-2xl border border-white/5 bg-white/[0.02] p-4 transition duration-300 hover:border-white/20 hover:bg-white/[0.06]"
+                      className="group/item rounded-2xl border border-white/5 bg-white/[0.02] p-3 sm:p-4 transition duration-300 hover:border-white/20 hover:bg-white/[0.06]"
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <div className="flex items-center gap-2.5">
+                        <div className="flex items-center gap-2 sm:gap-2.5">
                           <div
                             className={cn(
-                              "flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/10 shadow-sm",
+                              "flex h-7 w-7 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-lg border border-white/10 shadow-sm",
                               skill.bgColor
                             )}
                           >
-                            <ItemIcon className={cn("h-4 w-4", skill.iconColor)} />
+                            <ItemIcon className={cn("h-3.5 w-3.5 sm:h-4 sm:w-4", skill.iconColor)} />
                           </div>
-                          <span className="text-sm font-semibold text-white">
+                          <span className="text-xs sm:text-sm font-semibold text-white">
                             {skill.name}
                           </span>
                         </div>
 
                         <span
                           className={cn(
-                            "rounded-full border px-2.5 py-0.5 text-[10px] font-semibold tracking-wide uppercase",
+                            "rounded-full border px-2 sm:px-2.5 py-0.5 text-[9px] sm:text-[10px] font-semibold tracking-wide uppercase",
                             skill.tagColor
                           )}
                         >
@@ -243,7 +243,7 @@ export function SkillsGrid() {
                         </span>
                       </div>
 
-                      <p className="mt-2.5 text-xs leading-relaxed text-neutral-400 group-hover/item:text-neutral-300 transition-colors">
+                      <p className="mt-2 sm:mt-2.5 text-[11px] sm:text-xs leading-relaxed text-neutral-400 group-hover/item:text-neutral-300 transition-colors">
                         {skill.note}
                       </p>
                     </div>

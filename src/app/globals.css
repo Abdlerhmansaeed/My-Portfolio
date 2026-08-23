@@ -147,3 +147,45 @@ a {
   scrollbar-width: none;
 }
 
+/* ==========================================================================
+   MOBILE & GPU PERFORMANCE OPTIMIZATIONS (60 FPS ENGINE)
+   ========================================================================== */
+
+/* 1. Off-screen DOM rendering optimization */
+#skills,
+#projects,
+#services,
+#experience,
+#testimonials,
+#blog,
+#contact {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 500px;
+}
+
+/* 2. Global Mobile Touch and GPU Tuning */
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* 3. Mobile Backdrop Filter Optimization (Reduces GPU rasterization load) */
+@media (max-width: 768px) {
+  .backdrop-blur-xl,
+  .backdrop-blur-2xl,
+  .backdrop-blur {
+    backdrop-filter: blur(8px) !important;
+    -webkit-backdrop-filter: blur(8px) !important;
+  }
+
+  /* GPU layer compositing */
+  .group {
+    transform: translateZ(0);
+    backface-visibility: hidden;
+  }
+}
+

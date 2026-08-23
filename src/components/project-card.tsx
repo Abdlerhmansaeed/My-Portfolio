@@ -53,25 +53,26 @@ export function ProjectCard({
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_30%,rgba(255,255,255,0.06),transparent_50%)] transition duration-500 group-hover:scale-110" />
 
         {project.image ? (
-          <div className="relative h-32 w-32 sm:h-36 sm:w-36 transition duration-500 group-hover:scale-105">
+          <div className="relative h-28 w-28 sm:h-36 sm:w-36 transition duration-500 group-hover:scale-105">
             <Image
               src={project.image}
               alt={project.title}
               fill
+              sizes="(max-width: 768px) 120px, 150px"
               className="object-contain drop-shadow-xl"
             />
           </div>
         ) : (
           <div className="flex flex-col items-center justify-center gap-2 text-neutral-400">
-            <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-white/10 bg-white/5 shadow-inner">
-              <Smartphone className="h-7 w-7 text-neutral-300" />
+            <div className="flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-2xl border border-white/10 bg-white/5 shadow-inner">
+              <Smartphone className="h-6 w-6 sm:h-7 sm:w-7 text-neutral-300" />
             </div>
-            <span className="text-xs font-mono text-neutral-400">Flutter Mobile Suite</span>
+            <span className="text-[11px] sm:text-xs font-mono text-neutral-400">Flutter Mobile Suite</span>
           </div>
         )}
 
         {/* Top Badges */}
-        <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2 z-10">
+        <div className="absolute top-3 left-3 right-3 sm:top-3.5 sm:left-3.5 sm:right-3.5 flex items-center justify-between gap-2 z-10">
           <span
             className={cn(
               "rounded-full border px-2.5 py-0.5 text-[10px] font-semibold tracking-wide backdrop-blur-md",
@@ -98,7 +99,7 @@ export function ProjectCard({
       </div>
 
       {/* Middle Content Body */}
-      <div className="flex flex-1 flex-col justify-between p-6 sm:p-7 space-y-4">
+      <div className="flex flex-1 flex-col justify-between p-5 sm:p-7 space-y-4">
         <div className="space-y-2.5">
           <div className="flex items-center justify-between text-[11px] font-medium text-neutral-400">
             <span className="uppercase tracking-[0.18em] text-emerald-400">

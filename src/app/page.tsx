@@ -162,12 +162,12 @@ export default function Home() {
   };
 
   return (
-    <div className="relative mx-auto flex min-h-screen max-w-6xl flex-col gap-20 px-5 pb-20 pt-6 sm:px-10">
+    <div className="relative mx-auto flex min-h-screen max-w-6xl flex-col gap-14 sm:gap-20 px-3.5 pb-16 pt-3 sm:px-10 sm:pb-20 sm:pt-6">
       <FloatingNavbar />
 
       <Hero />
 
-      <section id="about" className="space-y-10">
+      <section id="about" className="space-y-6 sm:space-y-10">
         <SectionHeading
           eyebrow="About Me"
           title="Flutter-first product builder"
@@ -520,25 +520,25 @@ function Hero() {
   return (
     <section
       id="hero"
-      className="relative overflow-hidden rounded-3xl border border-white/10 bg-white/5 px-6 pb-12 pt-12 shadow-xl backdrop-blur sm:px-12 sm:pb-16 sm:pt-16"
+      className="relative overflow-hidden rounded-3xl border border-white/10 bg-neutral-950/70 p-5 sm:px-12 sm:pb-16 sm:pt-16 shadow-xl backdrop-blur"
     >
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_30%,rgba(255,255,255,0.06),transparent_35%),radial-gradient(circle_at_80%_10%,rgba(255,255,255,0.04),transparent_30%)]" />
-      <div className="relative z-10 grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]">
-        <div className="space-y-8">
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-neutral-300">
+      <div className="hidden md:block absolute inset-0 bg-[radial-gradient(circle_at_20%_30%,rgba(255,255,255,0.06),transparent_35%),radial-gradient(circle_at_80%_10%,rgba(255,255,255,0.04),transparent_30%)]" />
+      <div className="relative z-10 grid items-center gap-8 sm:gap-10 lg:grid-cols-[1.1fr_0.9fr]">
+        <div className="space-y-5 sm:space-y-8">
+          <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-neutral-300">
             <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
             <span>Mobile Applications Specialist</span>
           </div>
           
-          <div className="space-y-4">
-            <h1 className="text-4xl font-bold leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl">
+          <div className="space-y-3 sm:space-y-4">
+            <h1 className="text-3xl font-bold leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl">
               {heroContent.name}
-              <span className="block text-2xl sm:text-3xl font-medium text-neutral-400 mt-2">
+              <span className="block text-lg sm:text-3xl font-medium text-neutral-400 mt-1 sm:mt-2">
                 Flutter & Clean Architecture Engineer
               </span>
             </h1>
             
-            <div className="text-lg sm:text-xl font-mono text-emerald-400 min-h-[28px]">
+            <div className="text-base sm:text-xl font-mono text-emerald-400 min-h-[26px] sm:min-h-[28px]">
               <ReactTyped
                 strings={heroContent.typed}
                 typeSpeed={45}
@@ -547,19 +547,19 @@ function Hero() {
               />
             </div>
             
-            <p className="max-w-2xl text-base sm:text-lg leading-relaxed text-neutral-300">
+            <p className="max-w-2xl text-xs sm:text-lg leading-relaxed text-neutral-300">
               {heroContent.intro}
             </p>
           </div>
 
           {/* Action CTAs */}
-          <div className="flex flex-wrap items-center gap-3 pt-2">
+          <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-1">
             {heroContent.ctas.map((cta) => (
               <Link
                 key={cta.label}
                 href={cta.href}
                 className={cn(
-                  "inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold transition shadow-md",
+                  "inline-flex items-center gap-1.5 sm:gap-2 rounded-full px-4 sm:px-6 py-2.5 sm:py-3.5 text-xs sm:text-sm font-semibold transition shadow-md",
                   cta.primary
                     ? "btn-white-solid hover:scale-[1.03]"
                     : "border border-white/15 bg-white/5 text-white hover:border-white/40 hover:bg-white/10"
@@ -567,18 +567,18 @@ function Hero() {
               >
                 <span>{cta.label}</span>
                 {cta.primary ? (
-                  <ArrowUpRight className="h-4 w-4" />
+                  <ArrowUpRight className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                 ) : cta.label.includes("Resume") ? (
-                  <FileText className="h-4 w-4 text-neutral-400" />
+                  <FileText className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-neutral-400" />
                 ) : (
-                  <Mail className="h-4 w-4 text-neutral-400" />
+                  <Mail className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-neutral-400" />
                 )}
               </Link>
             ))}
           </div>
 
           {/* Social Icons Bar */}
-          <div className="flex flex-wrap items-center gap-2.5 pt-2 border-t border-white/10">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 pt-2 border-t border-white/10">
             {heroContent.socials.map((social) => {
               const Icon = socialIcons[social.label] || ArrowUpRight;
               return (
@@ -587,7 +587,7 @@ function Hero() {
                   href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-medium text-neutral-300 transition duration-200 hover:border-white/30 hover:bg-white/10 hover:text-white"
+                  className="group inline-flex items-center gap-1.5 sm:gap-2 rounded-full border border-white/10 bg-white/5 px-3 sm:px-4 py-1.5 sm:py-2 text-[11px] sm:text-xs font-medium text-neutral-300 transition duration-200 hover:border-white/30 hover:bg-white/10 hover:text-white"
                 >
                   <Icon className="h-3.5 w-3.5 text-neutral-400 transition group-hover:text-white" />
                   <span>{social.label}</span>

@@ -27,23 +27,23 @@ export function ContactInfoCard() {
   };
 
   return (
-    <div className="flex flex-col justify-between space-y-6 rounded-3xl border border-white/10 bg-neutral-950/70 p-7 sm:p-8 shadow-xl backdrop-blur-xl">
-      <div className="space-y-6">
+    <div className="flex flex-col justify-between space-y-6 rounded-3xl border border-white/10 bg-neutral-950/70 p-5 sm:p-8 shadow-xl backdrop-blur-xl">
+      <div className="space-y-5 sm:space-y-6">
         <div>
           <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-semibold text-neutral-300">
             <Sparkles className="h-3.5 w-3.5 text-emerald-400" />
             <span>Direct Inquiries</span>
           </div>
-          <h3 className="mt-3 text-2xl font-bold text-white">Let’s connect</h3>
+          <h3 className="mt-3 text-xl sm:text-2xl font-bold text-white">Let’s connect</h3>
           <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-neutral-400">
             {contactInfo.availability}. Let's tailor the collaboration to your roadmap.
           </p>
         </div>
 
         {/* Interactive Copyable Contact Rows */}
-        <div className="space-y-3">
+        <div className="space-y-2.5 sm:space-y-3">
           {/* Email Row */}
-          <div className="flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-white/5 p-4 transition hover:border-white/20 hover:bg-white/[0.07]">
+          <div className="flex items-center justify-between gap-2.5 sm:gap-3 rounded-2xl border border-white/10 bg-white/5 p-3.5 sm:p-4 transition hover:border-white/20 hover:bg-white/[0.07]">
             <div className="flex items-center gap-3 overflow-hidden">
               <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-white">
                 <Mail className="h-4 w-4 text-emerald-400" />
