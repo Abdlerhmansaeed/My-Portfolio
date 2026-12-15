@@ -105,7 +105,7 @@ export function MoreProjects() {
         </p>
 
         {/* Phones: one swipeable row with snap points. Tablet and up: grid. */}
-        <div className="-mx-5 mt-4 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-4 [scrollbar-width:none] sm:mx-0 sm:mt-10 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3 [&::-webkit-scrollbar]:hidden">
+        <div className="-mx-5 mt-4 flex snap-x snap-mandatory scroll-px-5 gap-4 swipe-row px-5 pb-4 [scrollbar-width:none] sm:mx-0 sm:mt-10 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3 [&::-webkit-scrollbar]:hidden">
           {moreProjects.map((project, index) => {
             const visual = visuals[project.slug] ?? { tint: "bg-tint-blue" };
             const firstLink = project.links[0];

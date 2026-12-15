@@ -50,13 +50,13 @@ export function SiteHeader() {
   return (
     <header
       id="top"
-      className={`sticky top-0 z-50 -mb-[72px] h-[72px] w-full px-2.5 sm:px-4 ${
+      className={`sticky top-0 z-50 -mb-[72px] h-[72px] w-full px-2.5 pt-2 sm:px-4 ${
         overHero ? "section-dark" : ""
       }`}
       style={overHero ? { backgroundColor: "transparent" } : undefined}
     >
       <div
-        className={`relative mx-auto mt-2 flex h-14 max-w-[1180px] items-center justify-between gap-4 rounded-2xl border px-2.5 transition-[background-color,border-color,box-shadow] duration-300 ease-out sm:px-3.5 ${
+        className={`relative mx-auto flex h-14 max-w-[1180px] items-center justify-between gap-4 rounded-2xl border px-2.5 transition-[background-color,border-color,box-shadow] duration-300 ease-out sm:px-3.5 ${
           overHero
             ? "border-transparent bg-transparent"
             : "border-rule bg-paper/[0.93] shadow-[0_18px_40px_-28px_rgba(23,27,45,0.6)]"

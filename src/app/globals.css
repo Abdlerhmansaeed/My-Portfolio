@@ -283,3 +283,14 @@ html {
     transform: translateX(4px);
   }
 }
+
+/* Horizontal swipe row (More Projects on phones). Clip the vertical axis so a
+   1-2px overflow can't make the row vertically scrollable and swallow page scroll. */
+@media (max-width: 639.98px) {
+  .swipe-row {
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    touch-action: pan-x pan-y;
+  }
+}
