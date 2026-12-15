@@ -56,10 +56,10 @@ export function SiteHeader() {
       style={overHero ? { backgroundColor: "transparent" } : undefined}
     >
       <div
-        className={`relative mx-auto flex items-center justify-between gap-4 transition-[margin,height,max-width,padding,background-color,border-color,box-shadow,border-radius] duration-300 ease-out ${
+        className={`relative mx-auto mt-2 flex h-14 max-w-[1180px] items-center justify-between gap-4 rounded-2xl border px-2.5 transition-[background-color,border-color,box-shadow] duration-300 ease-out sm:px-3.5 ${
           overHero
-            ? "h-[72px] max-w-[1240px] rounded-none border border-transparent px-2.5 sm:px-4"
-            : "mt-2 h-14 max-w-[1180px] rounded-2xl border border-rule bg-paper/[0.93] px-2.5 shadow-[0_18px_40px_-28px_rgba(23,27,45,0.6)] sm:px-3.5"
+            ? "border-transparent bg-transparent"
+            : "border-rule bg-paper/[0.93] shadow-[0_18px_40px_-28px_rgba(23,27,45,0.6)]"
         }`}
       >
         <span

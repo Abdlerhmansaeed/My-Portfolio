@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import {
+  ArrowRight,
   ArrowUpRight,
   CalendarCheck,
   ExternalLink,
@@ -94,7 +95,17 @@ export function MoreProjects() {
           </div>
         </Reveal>
 
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <p className="mt-6 flex items-center gap-2 text-xs font-semibold text-muted sm:hidden">
+          Swipe to browse all {String(moreProjects.length).padStart(2, "0")}{" "}
+          projects
+          <ArrowRight
+            aria-hidden="true"
+            className="h-3.5 w-3.5 animate-[nudge-x_1.6s_ease-in-out_infinite] text-accent-text"
+          />
+        </p>
+
+        {/* Phones: one swipeable row with snap points. Tablet and up: grid. */}
+        <div className="-mx-5 mt-4 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-4 [scrollbar-width:none] sm:mx-0 sm:mt-10 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3 [&::-webkit-scrollbar]:hidden">
           {moreProjects.map((project, index) => {
             const visual = visuals[project.slug] ?? { tint: "bg-tint-blue" };
             const firstLink = project.links[0];
@@ -103,11 +114,11 @@ export function MoreProjects() {
               <Reveal
                 key={project.slug}
                 delay={Math.min(index * 0.05, 0.25)}
-                className="h-full"
+                className="h-auto w-[84%] max-w-[340px] shrink-0 snap-start sm:h-full sm:w-auto sm:max-w-none"
               >
                 <article className="group flex h-full flex-col overflow-hidden rounded-[1.5rem] border border-rule bg-paper transition-all duration-300 hover:-translate-y-1 hover:border-accent/25 hover:bg-panel hover:shadow-[0_30px_60px_-40px_rgba(23,27,45,0.45)]">
                   <div
-                    className={`relative h-[190px] overflow-hidden ${visual.tint}`}
+                    className={`relative h-[150px] overflow-hidden sm:h-[190px] ${visual.tint}`}
                   >
                     <div
                       aria-hidden="true"
@@ -163,7 +174,7 @@ export function MoreProjects() {
                       {project.title}
                     </h3>
 
-                    <p className="mt-2 text-sm leading-relaxed text-body">
+                    <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-body sm:line-clamp-none">
                       {project.summary}
                     </p>
 

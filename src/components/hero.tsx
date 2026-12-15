@@ -25,9 +25,32 @@ export function Hero() {
         <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.045)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.045)_1px,transparent_1px)] bg-[size:68px_68px] [mask-image:radial-gradient(ellipse_at_center,black,transparent_78%)]" />
         <div className="animate-ambient absolute -right-32 top-0 h-[560px] w-[560px] rounded-full bg-[radial-gradient(circle,rgba(71,120,245,0.3),transparent_66%)]" />
         <div className="animate-ambient absolute -bottom-40 -left-24 h-[420px] w-[420px] rounded-full [animation-delay:-8s] bg-[radial-gradient(circle,rgba(71,120,245,0.12),transparent_66%)]" />
+
+        {/* Curved bottom edge: a soft sweep that rises behind the devices. */}
+        <svg
+          viewBox="0 0 1440 220"
+          preserveAspectRatio="none"
+          className="absolute inset-x-0 bottom-0 h-[72px] w-full sm:h-[120px] lg:h-[190px]"
+        >
+          <path
+            d="M0 220 V150 C 420 214, 880 150, 1440 22 V220 Z"
+            fill="rgba(127,162,255,0.07)"
+          />
+          <path
+            d="M0 150 C 420 214, 880 150, 1440 22"
+            fill="none"
+            stroke="rgba(160,186,255,0.35)"
+            strokeWidth="1.5"
+            vectorEffect="non-scaling-stroke"
+          />
+          <path
+            d="M0 220 V184 C 460 236, 940 176, 1440 70 V220 Z"
+            fill="var(--page-paper)"
+          />
+        </svg>
       </div>
 
-      <div className="relative mx-auto grid max-w-[1240px] grid-cols-[minmax(0,1fr)] gap-12 px-5 pb-16 pt-12 sm:px-8 sm:pb-20 sm:pt-16 lg:grid-cols-[minmax(0,1.04fr)_minmax(0,0.96fr)] lg:items-center lg:gap-10 lg:pb-24 lg:pt-20">
+      <div className="relative mx-auto grid max-w-[1240px] grid-cols-[minmax(0,1fr)] gap-12 px-5 pb-24 pt-[104px] sm:px-8 sm:pb-28 sm:pt-[120px] lg:grid-cols-[minmax(0,1.04fr)_minmax(0,0.96fr)] lg:items-center lg:gap-10 lg:pb-32 lg:pt-[128px]">
         {/* Copy */}
         <m.div
           initial={{ opacity: 0, y: 18 }}

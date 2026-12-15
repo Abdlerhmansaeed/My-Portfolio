@@ -530,37 +530,6 @@ export const experiences: ExperienceItem[] = [
   },
 ];
 
-export interface TestimonialItem {
-  name: string;
-  role: string;
-  project: string;
-  quote: string;
-}
-
-export const testimonials: TestimonialItem[] = [
-  {
-    name: "Project Lead",
-    role: "Lead Architect",
-    project: "Delivery Ebn El Balad",
-    quote:
-      "Abdelrhman successfully stabilised three independent mobile repos and engineered the custom ‘Magic Button’ ordering feature with top performance and clean architecture.",
-  },
-  {
-    name: "Product Manager",
-    role: "Head of Product",
-    project: "Bid Go Rides & Driver",
-    quote:
-      "Outstanding execution on real-time driver tracking, background geolocation and document verification pipelines. Shipped on schedule with zero critical bugs.",
-  },
-  {
-    name: "Engineering Manager",
-    role: "Technical Director",
-    project: "Super Fitness",
-    quote:
-      "Exceptional Clean Architecture implementation with MVI / BLoC. The video streaming pipeline and trainer chat run seamlessly at 60 FPS.",
-  },
-];
-
 const storeReleaseCount = projects.filter((project) =>
   project.links.some((link) => /play\.google|apps\.apple/i.test(link.href)),
 ).length;

@@ -267,3 +267,19 @@ body {
     transform: rotate(0) scale(1);
   }
 }
+
+/* The page background as set on <html>, kept even inside dark bands
+   (used by the hero's curved bottom edge to match the next section). */
+html {
+  --page-paper: var(--paper);
+}
+
+@keyframes nudge-x {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(4px);
+  }
+}

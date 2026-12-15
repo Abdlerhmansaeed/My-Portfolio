@@ -1,6 +1,5 @@
 import Link from "next/link";
 import {
-  ArrowUp,
   FileText,
   Github,
   Linkedin,
@@ -9,6 +8,7 @@ import {
   Phone,
 } from "lucide-react";
 import { nav, site } from "@/data/content";
+import { BackToTop } from "./back-to-top";
 
 const connectLinks = [
   { href: site.github, label: "GitHub", icon: Github, external: true },
@@ -88,13 +88,7 @@ export function SiteFooter() {
           </p>
           <div className="flex flex-wrap items-center gap-5">
             <span className="meta">Built with Next.js &amp; Motion</span>
-            <a
-              href="#top"
-              className="inline-flex items-center gap-1.5 rounded-full border border-rule bg-panel px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.1em] text-ink transition-colors duration-200 hover:border-accent/40 hover:text-accent-text"
-            >
-              Back to top
-              <ArrowUp aria-hidden="true" className="h-3 w-3" />
-            </a>
+            <BackToTop />
           </div>
         </div>
       </div>
