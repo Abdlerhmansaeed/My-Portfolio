@@ -21,6 +21,10 @@ interface ProjectVisual {
 }
 
 const visuals: Record<string, ProjectVisual> = {
+  "bid-go-rides": {
+    tint: "bg-tint-blue",
+    logo: AppImages.bidgoUserImage,
+  },
   "bid-go-driver": {
     tint: "bg-tint-mint",
     logo: AppImages.bidgoDriverImage,

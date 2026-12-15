@@ -89,10 +89,10 @@ function CardLinks({
 
 export function FeaturedProjects() {
   const ebn = getProject("ebn-el-balad");
-  const bidGo = getProject("bid-go-rides");
+  const flash = getProject("flash");
   const fitness = getProject("super-fitness");
 
-  if (!ebn || !bidGo || !fitness) return null;
+  if (!ebn || !flash || !fitness) return null;
 
   return (
     <section
@@ -110,9 +110,9 @@ export function FeaturedProjects() {
                 Products built end to end.
               </h2>
               <p className="mt-4 max-w-[56ch] text-[15px] leading-relaxed text-body sm:text-base">
-                From a three-app delivery ecosystem to an AI-assisted fitness
-                app and a ride-hailing product — every case study covers the
-                context, the build and the result.
+                From a three-app delivery ecosystem and a food-delivery app with
+                live courier tracking to an AI-assisted fitness app — every case
+                study covers the context, the build and the result.
               </p>
             </div>
 
@@ -282,21 +282,21 @@ export function FeaturedProjects() {
             </article>
           </Reveal>
 
-          {/* 03 — Bid Go Rides: wide horizontal strip */}
+          {/* 03 — Flash Delivery: wide horizontal strip */}
           <Reveal className="lg:col-span-12" delay={0.08}>
             <article className="group grid overflow-hidden rounded-[1.75rem] border border-rule bg-panel transition-all duration-300 hover:-translate-y-1 hover:border-accent/25 hover:shadow-[0_36px_80px_-48px_rgba(23,27,45,0.5)] sm:rounded-[2rem] lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]">
               <div className="order-2 flex flex-col p-6 sm:p-8 lg:order-1 lg:p-10">
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-                  <StatusPill badge={bidGo.badge} />
+                  <StatusPill badge={flash.badge} />
                   <span className="meta">
-                    {bidGo.type} · {bidGo.platform}
+                    {flash.type} · {flash.platform}
                   </span>
                 </div>
 
                 <div className="mt-4 flex items-center gap-3.5">
                   <span className="relative h-11 w-11 shrink-0 overflow-hidden rounded-xl border border-rule bg-white">
                     <Image
-                      src={AppImages.bidgoUserImage}
+                      src={AppImages.flashLogo}
                       alt=""
                       fill
                       sizes="44px"
@@ -304,16 +304,16 @@ export function FeaturedProjects() {
                     />
                   </span>
                   <h3 className="text-2xl font-extrabold tracking-[-0.03em] text-ink sm:text-[1.9rem]">
-                    {bidGo.title}
+                    {flash.title}
                   </h3>
                 </div>
 
                 <p className="mt-4 max-w-[58ch] text-[15px] leading-relaxed text-body">
-                  {bidGo.summary}
+                  {flash.summary}
                 </p>
 
                 <div className="mt-5 flex flex-wrap gap-1.5">
-                  {bidGo.tags.map((tag) => (
+                  {flash.tags.map((tag) => (
                     <span
                       key={tag}
                       className="rounded-full border border-rule bg-paper px-2.5 py-1 text-[11px] font-medium text-muted"
@@ -323,49 +323,36 @@ export function FeaturedProjects() {
                   ))}
                 </div>
 
-                <CardLinks slug={bidGo.slug} links={bidGo.links} />
+                <CardLinks slug={flash.slug} links={flash.links} />
               </div>
 
-              <div className="relative order-1 flex min-h-[240px] items-center justify-center overflow-hidden border-b border-rule bg-accent-soft p-7 sm:min-h-[280px] sm:p-9 lg:order-2 lg:min-h-[320px] lg:border-b-0 lg:border-l">
+              <div className="relative order-1 flex min-h-[280px] items-center justify-center overflow-hidden bg-[#0d1b4d] p-7 sm:min-h-[320px] lg:order-2 lg:min-h-[360px]">
                 <div
                   aria-hidden="true"
-                  className="absolute inset-0 bg-[radial-gradient(circle_at_68%_28%,rgba(71,120,245,0.24),transparent_62%)]"
-                />
-                <div
-                  aria-hidden="true"
-                  className="dot-grid-dark absolute inset-0 opacity-40"
+                  className="absolute inset-0 bg-[radial-gradient(circle_at_50%_30%,rgba(255,196,0,0.18),transparent_60%)]"
                 />
 
-                <div className="relative flex w-full max-w-[420px] flex-col items-center gap-5 sm:flex-row sm:justify-center sm:gap-6">
-                  <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-[1.7rem] bg-white shadow-[0_24px_45px_-22px_rgba(23,27,45,0.5)] ring-1 ring-black/5 transition-transform duration-500 group-hover:-rotate-3 group-hover:scale-[1.03] sm:h-28 sm:w-28">
-                    <Image
-                      src={AppImages.bidgoUserImage}
-                      alt={`${bidGo.title} app icon`}
-                      fill
-                      sizes="112px"
-                      className="object-cover"
-                    />
-                  </div>
-
-                  <div className="w-full max-w-[260px] rounded-2xl border border-rule bg-panel/95 p-4 shadow-[0_22px_46px_-28px_rgba(23,27,45,0.55)]">
-                    <p className="meta font-semibold text-accent-text">
-                      {bidGo.scope}
-                    </p>
-                    <ul className="mt-3 space-y-2.5">
-                      {bidGo.build.map((item) => (
-                        <li
-                          key={item}
-                          className="flex items-start gap-2.5 text-xs leading-snug text-ink"
-                        >
-                          <span
-                            aria-hidden="true"
-                            className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent"
-                          />
-                          <span>{item}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
+                <div className="relative flex items-center justify-center">
+                  {flash.screenshots?.slice(0, 3).map((shot, i) => (
+                    <span
+                      key={shot.src}
+                      className={`relative aspect-[9/16] w-[30vw] max-w-[150px] overflow-hidden rounded-2xl shadow-[0_24px_48px_-18px_rgba(0,0,0,0.75)] ring-1 ring-white/15 transition-transform duration-500 ${
+                        i === 1
+                          ? "z-10 group-hover:-translate-y-2"
+                          : i === 0
+                            ? "-mr-6 translate-y-4 -rotate-[7deg] group-hover:-rotate-[9deg]"
+                            : "-ml-6 translate-y-4 rotate-[7deg] group-hover:rotate-[9deg]"
+                      }`}
+                    >
+                      <Image
+                        src={shot.src}
+                        alt={i === 1 ? `${flash.title}: ${shot.label}` : ""}
+                        fill
+                        sizes="150px"
+                        className="object-cover"
+                      />
+                    </span>
+                  ))}
                 </div>
               </div>
             </article>

@@ -40,7 +40,7 @@ const slideVariants = {
 };
 
 export function isStorePosterProject(project: ProjectItem) {
-  return project.slug === "ebn-el-balad";
+  return project.slug === "ebn-el-balad" || project.slug === "flash";
 }
 
 export function PhoneScreen({

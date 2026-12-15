@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Abdelrhman Saeed Ali — Mobile Software Engineer</title>
+<!--
+  Source of public/resume.pdf. Regenerate with:
+  msedge --headless --no-pdf-header-footer --print-to-pdf=public/resume.pdf scripts/resume/cv.html
+-->
+<style>
+  @page { size: A4; margin: 13mm 14mm 12mm; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    font-size: 9.6pt;
+    line-height: 1.42;
+    color: #1c2333;
+  }
+  a { color: #1d4ed8; text-decoration: none; }
+  header { text-align: center; padding-bottom: 7pt; border-bottom: 2px solid #1d4ed8; }
+  h1 { margin: 0; font-size: 22pt; letter-spacing: -0.4pt; font-weight: 800; color: #0f172a; }
+  .title { margin: 1pt 0 0; font-size: 11.5pt; font-weight: 600; color: #1d4ed8; }
+  .title span { color: #475569; font-weight: 500; }
+  .contact { margin-top: 5pt; font-size: 8.9pt; color: #334155; }
+  .contact span + span::before { content: "·"; margin: 0 6pt; color: #94a3b8; }
+  h2 {
+    margin: 11pt 0 5pt;
+    font-size: 10.5pt;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1.2pt;
+    color: #1d4ed8;
+    border-bottom: 1px solid #dbe3f3;
+    padding-bottom: 2pt;
+  }
+  p { margin: 0; }
+  .summary { text-align: justify; }
+  .item { margin-bottom: 6.5pt; break-inside: avoid; }
+  .row { display: flex; justify-content: space-between; align-items: baseline; gap: 10pt; }
+  .role { font-weight: 700; font-size: 10.2pt; color: #0f172a; }
+  .org { font-weight: 600; color: #1d4ed8; }
+  .meta { font-size: 8.8pt; color: #475569; white-space: nowrap; }
+  .sub { font-size: 8.9pt; color: #475569; font-style: italic; }
+  .links { font-size: 8.6pt; color: #475569; margin-top: 1pt; }
+  .links a { font-weight: 600; }
+  .links b { color: #334155; font-weight: 600; }
+  ul { margin: 2.5pt 0 0; padding-left: 12pt; }
+  li { margin: 1.2pt 0; }
+  li::marker { color: #1d4ed8; }
+  .skills { display: grid; grid-template-columns: 128pt 1fr; row-gap: 2.5pt; column-gap: 8pt; }
+  .skills dt { font-weight: 700; color: #0f172a; }
+  .skills dd { margin: 0; }
+  .compact .item { margin-bottom: 4.5pt; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Abdelrhman Saeed Ali</h1>
+  <p class="title">Mobile Software Engineer <span>· Full-stack mobile: Flutter · Laravel · Java</span></p>
+  <p class="contact">
+    <span><a href="mailto:abdelrhmansaeedx@gmail.com">abdelrhmansaeedx@gmail.com</a></span>
+    <span><a href="tel:+201025433520">+20 102 543 3520</a></span>
+    <span><a href="https://github.com/Abdlerhmansaeed">github.com/Abdlerhmansaeed</a></span>
+  </p>
+  <p class="contact">
+    <span><a href="https://linkedin.com/in/abdelrhman-saeed-10314b283">linkedin.com/in/abdelrhman-saeed-10314b283</a></span>
+    <span>Cairo, Egypt · Open to remote</span>
+    <span>Born 15-01-2004</span>
+  </p>
+</header>
+
+<h2>Profile</h2>
+<p class="summary">
+  Mobile software engineer with 2.5 years of experience shipping production Flutter apps to
+  Google Play and the Apple App Store — including a three-app multi-vendor delivery ecosystem
+  and a food-delivery app with live courier tracking. Works across the stack: builds and deploys
+  backend features with Laravel and Java, designs APIs together with backend teams, and manages
+  server configuration for production releases. Focused on Clean Architecture, BLoC/Cubit,
+  maintainable code and on-time delivery in Agile/Scrum teams.
+</p>
+
+<h2>Experience</h2>
+
+<div class="item">
+  <div class="row">
+    <span class="role">Full Stack Developer — <a class="org" href="https://www.facebook.com/eon.agency.24">Webbing Agency</a></span>
+    <span class="meta">10/2025 – Present · Cairo (hybrid)</span>
+  </div>
+  <ul>
+    <li>Extended the role from Flutter development into backend work: added and modified backend features, deployed changes and managed server-side configuration for production releases.</li>
+    <li>Bridged mobile requirements and backend implementation — defined API contracts and proposed practical, technology-agnostic solutions with the backend team.</li>
+    <li>Built core modules and state flows with Cubit and BLoC for client apps; integrated live tracking and secure payment flows end to end.</li>
+  </ul>
+</div>
+
+<div class="item">
+  <div class="row">
+    <span class="role">Flutter Developer — <span class="org">Elevate Tec</span></span>
+    <span class="meta">02/2025 – 09/2025 · Cairo</span>
+  </div>
+  <ul>
+    <li>Shipped production features with organised repository-pattern data layers and thorough error handling.</li>
+    <li>Integrated Firebase Auth, Firestore, Cloud Messaging and Google Maps.</li>
+    <li>Kept code quality high through unit and widget testing and code review.</li>
+  </ul>
+</div>
+
+<h2>Skills</h2>
+<dl class="skills">
+  <dt>Mobile</dt><dd>Dart, Flutter, Kotlin, Jetpack Compose, animations, localization, Flutter flavors</dd>
+  <dt>Backend</dt><dd>Laravel (PHP), Java, RESTful API design, Firebase Cloud Functions, deployment and server management</dd>
+  <dt>Architecture &amp; state</dt><dd>Clean Architecture, MVI, repository pattern, BLoC, Cubit, Riverpod, Provider, Injectable/GetIt</dd>
+  <dt>Data &amp; networking</dt><dd>Retrofit, Dio/HTTP, Firestore, Realtime Database, FCM, Hive, SQLite, Shared Preferences</dd>
+  <dt>Quality &amp; delivery</dt><dd>Unit and widget testing, Git, CI/CD, Firebase App Distribution, Google Play Console, App Store Connect</dd>
+  <dt>Ways of working</dt><dd>Agile/Scrum, code review, problem solving, clear communication, fast learner</dd>
+</dl>
+
+<h2>Production apps</h2>
+
+<div class="item">
+  <div class="row">
+    <span class="role">Delivery Ebn El Balad — multi-vendor delivery ecosystem</span>
+    <span class="meta">Flutter · Clean Architecture · 3 apps</span>
+  </div>
+  <p class="links">
+    <b>Customer</b> <a href="https://play.google.com/store/apps/details?id=com.ebnElbaldDelivery.userapp">Google Play</a> · <a href="https://apps.apple.com/eg/app/delivery-ebn-elbalad/id6759205954">App Store</a>
+    &nbsp;|&nbsp; <b>Captain</b> <a href="https://play.google.com/store/apps/details?id=com.deliveryebnelbald.delivery">Google Play</a> · <a href="https://apps.apple.com/eg/app/ebn-elbald-captain/id6759225724">App Store</a>
+    &nbsp;|&nbsp; <b>Restaurant</b> <a href="https://play.google.com/store/apps/details?id=com.deliveryebnelbald.restaurant">Google Play</a>
+  </p>
+  <ul>
+    <li>Took over and stabilised three separate Flutter codebases (Customer, Captain, Restaurant) and shipped the full suite to production on both stores.</li>
+    <li>Maintained and optimised the architecture across all three repositories for consistent performance, code quality and synchronisation.</li>
+    <li>Designed and built the off-catalog “Magic Button” ordering feature from scratch, with complex state across the full order lifecycle.</li>
+  </ul>
+</div>
+
+<div class="item">
+  <div class="row">
+    <span class="role">Flash Delivery — food delivery</span>
+    <span class="meta">Flutter · Google Maps · live tracking</span>
+  </div>
+  <p class="links">
+    <a href="https://play.google.com/store/apps/details?id=com.flashdelivery.eg">Google Play</a> · <a href="https://apps.apple.com/eg/app/%D9%81%D9%84%D8%A7%D8%B4-flash/id6812806007">App Store</a>
+  </p>
+  <ul>
+    <li>Food-ordering app that gathers local restaurants and cafes in one place, with photo menus, prices and categories.</li>
+    <li>Cart and checkout with promotions and first-order free delivery; live courier tracking on a map with order-status push notifications.</li>
+    <li>Released on Google Play and the App Store with regular updates since launch.</li>
+  </ul>
+</div>
+
+<div class="item">
+  <div class="row">
+    <span class="role">Bid Go — ride-hailing and logistics</span>
+    <span class="meta">Flutter · BLoC · Google Maps</span>
+  </div>
+  <p class="links">
+    <b>Rider</b> <a href="https://play.google.com/store/apps/details?id=com.bedgodrive.user">Google Play</a>
+    &nbsp;|&nbsp; <b>Driver</b> <a href="https://play.google.com/store/apps/details?id=com.gogotaxi.drivernew">Google Play</a>
+  </p>
+  <ul>
+    <li>Built and maintained the rider app: real-time driver tracking, dynamic fares, multi-gateway payments and push notifications.</li>
+    <li>Rebuilt the Driver app’s legacy authentication as an onboarding wizard (account, OTP, vehicle registration) and a document pipeline with cropping, digital signatures and live status.</li>
+    <li>Led production releases for both apps: optimised release builds, background geolocation and Firebase real-time notifications.</li>
+  </ul>
+</div>
+
+<div class="item">
+  <div class="row">
+    <span class="role">Elsafwa — booking platform (mobile app + web admin)</span>
+    <span class="meta">07/2025 – 11/2025 · Flutter · Firebase</span>
+  </div>
+  <ul>
+    <li>Booking app with OTP auth, role-based access and conflict-free real-time scheduling (Firestore + Cloud Functions).</li>
+    <li>Built the admin management panel and FCM push notifications, structured with Cubit and clean data layers.</li>
+  </ul>
+</div>
+
+<h2>Open-source projects</h2>
+<div class="compact">
+  <div class="item">
+    <span class="role"><a href="https://github.com/Abdlerhmansaeed/Fitness_app">Super Fitness</a></span>
+    — AI-powered fitness app with nutrition plans, live trainer chat and exercise-video streaming; Clean Architecture (MVI/BLoC), Injectable/GetIt, Firebase, Hive, localization.
+  </div>
+  <div class="item">
+    <span class="role"><a href="https://github.com/Abdlerhmansaeed/flowery_rider">Flowery Driver</a></span>
+    — real-time order tracking with Firebase Realtime Database, Google Maps driver location and push notifications for users and drivers.
+  </div>
+  <div class="item">
+    <span class="role"><a href="https://github.com/MoatazAbdElwhab/flower_app">Flowery E-Com</a></span>
+    — multi-category shopping app with filters, reviews and a persistent cart; repository pattern, Hive, Google Maps.
+  </div>
+  <div class="item">
+    <span class="role"><a href="https://github.com/Abdlerhmansaeed/online_exam_app">Online Exam App</a></span>
+    — exam app with accounts and test history; Cubit and Hive.
+  </div>
+</div>
+
+<h2>Education</h2>
+<div class="item">
+  <div class="row">
+    <span class="role">B.Sc. Computer Science — <span class="org">Higher Institute of Computer Science, Fifth Settlement</span></span>
+    <span class="meta">2023 – 2027 (expected)</span>
+  </div>
+</div>
+
+</body>
+</html>

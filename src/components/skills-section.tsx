@@ -1,6 +1,6 @@
 import { skillGroups } from "@/data/content";
-import { Reveal } from "./motion-provider";
-import { SkillIcon } from "./skill-icon";
+import { Reveal, StaggerItem, StaggerList } from "./motion-provider";
+import { SkillIcon, skillColor } from "./skill-icon";
 
 export function SkillsSection() {
   return (
@@ -18,18 +18,20 @@ export function SkillsSection() {
               The toolkit behind the work.
             </h2>
             <p className="mx-auto mt-4 max-w-[54ch] text-[15px] leading-relaxed text-body sm:text-base">
-              Languages, architecture, data and delivery — the tools used
+              Mobile, backend, architecture, data and delivery — the tools used
               across the projects above.
             </p>
           </div>
         </Reveal>
 
-        <div className="mt-10 grid gap-5 md:grid-cols-2">
+        <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-6">
           {skillGroups.map((group, index) => (
             <Reveal
               key={group.title}
               delay={Math.min(index * 0.05, 0.2)}
-              className="h-full"
+              className={`h-full ${
+                index < 3 ? "lg:col-span-2" : "lg:col-span-3"
+              } ${index === skillGroups.length - 1 ? "md:max-lg:col-span-2" : ""}`}
             >
               <article className="h-full rounded-[1.75rem] border border-rule bg-panel p-5 shadow-[0_26px_60px_-46px_rgba(23,27,45,0.4)] sm:p-6">
                 <div className="flex items-center justify-between gap-3">
@@ -41,21 +43,27 @@ export function SkillsSection() {
                   </span>
                 </div>
 
-                <ul className="mt-5 grid grid-cols-2 gap-2.5">
+                <StaggerList className="mt-5 grid grid-cols-2 gap-2.5">
                   {group.items.map((item) => (
-                    <li
-                      key={item}
-                      className="group/tile flex items-center gap-3 rounded-2xl border border-rule bg-paper px-3.5 py-3 transition-all duration-200 hover:-translate-y-0.5 hover:border-accent/35 hover:bg-panel hover:shadow-[0_14px_28px_-22px_rgba(23,27,45,0.5)]"
+                    <StaggerItem key={item}>
+                      <div
+                        className="group/tile flex h-full items-center gap-3 rounded-2xl border border-rule bg-paper px-3.5 py-3 transition-all duration-200 hover:-translate-y-0.5 hover:border-accent/35 hover:bg-panel hover:shadow-[0_14px_28px_-22px_rgba(23,27,45,0.5)]"
                     >
-                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent-text transition-transform duration-200 group-hover/tile:scale-105">
+                      <span
+                        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition-transform duration-300 ease-out group-hover/tile:-rotate-6 group-hover/tile:scale-110"
+                        style={{
+                          backgroundColor: `color-mix(in srgb, ${skillColor(item)} 13%, transparent)`,
+                        }}
+                      >
                         <SkillIcon name={item} className="h-[18px] w-[18px]" />
                       </span>
                       <span className="text-[13px] font-semibold leading-tight text-ink sm:text-sm">
                         {item}
                       </span>
-                    </li>
+                      </div>
+                    </StaggerItem>
                   ))}
-                </ul>
+                </StaggerList>
               </article>
             </Reveal>
           ))}

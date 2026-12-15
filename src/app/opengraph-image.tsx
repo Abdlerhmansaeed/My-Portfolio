@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const alt =
-  "Abdelrhman Saeed Ali — Flutter engineer. Building mobile experiences that matter.";
+  "Abdelrhman Saeed Ali — Mobile software engineer. Building mobile experiences that matter.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -34,7 +34,7 @@ export default function OpenGraphImage() {
           }}
         >
           <span>ABDELRHMAN SAEED ALI</span>
-          <span>FLUTTER ENGINEER · CAIRO</span>
+          <span>MOBILE SOFTWARE ENGINEER · CAIRO</span>
         </div>
 
         <div style={{ display: "flex", flexDirection: "column" }}>

@@ -22,12 +22,12 @@ const geistMono = Geist_Mono({
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
 const description =
-  "Flutter engineer in Cairo. I build, ship and maintain production mobile apps: a three-app delivery ecosystem, ride-hailing with live tracking, and open-source work in between.";
+  "Mobile software engineer in Cairo. I build, ship and maintain production mobile apps end to end, Flutter on the client and Laravel or Java on the backend: a three-app delivery ecosystem, a food-delivery app with live tracking, ride-hailing, and open-source work in between.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Abdelrhman Saeed Ali — Flutter engineer",
+    default: "Abdelrhman Saeed Ali — Mobile software engineer",
     template: "%s — Abdelrhman Saeed Ali",
   },
   description,
@@ -37,6 +37,9 @@ export const metadata: Metadata = {
   keywords: [
     "Flutter developer",
     "Flutter engineer",
+    "Mobile software engineer",
+    "Full-stack mobile developer",
+    "Laravel",
     "Dart",
     "Clean Architecture",
     "BLoC",
@@ -51,12 +54,12 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: siteUrl,
     siteName: site.name,
-    title: "Abdelrhman Saeed Ali — Flutter engineer",
+    title: "Abdelrhman Saeed Ali — Mobile software engineer",
     description,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Abdelrhman Saeed Ali — Flutter engineer",
+    title: "Abdelrhman Saeed Ali — Mobile software engineer",
     description,
     images: ["/opengraph-image"],
   },
@@ -73,7 +76,7 @@ const personSchema = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: site.name,
-  jobTitle: "Flutter engineer",
+  jobTitle: "Mobile software engineer",
   email: `mailto:${site.email}`,
   telephone: site.phone,
   url: siteUrl,

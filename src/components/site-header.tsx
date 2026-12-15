@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { m } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
 import { nav, site } from "@/data/content";
 import { ThemeToggle } from "./theme-toggle";
@@ -49,35 +50,52 @@ export function SiteHeader() {
   return (
     <header
       id="top"
-      className={`sticky top-0 z-50 -mb-[72px] h-[72px] w-full border-b transition-[background-color,border-color,box-shadow,backdrop-filter] duration-300 ${
-        overHero
-          ? "section-dark border-transparent"
-          : "border-rule bg-paper/85 shadow-[0_12px_32px_-26px_rgba(23,27,45,0.55)] backdrop-blur-xl"
+      className={`sticky top-0 z-50 -mb-[72px] h-[72px] w-full px-2.5 sm:px-4 ${
+        overHero ? "section-dark" : ""
       }`}
       style={overHero ? { backgroundColor: "transparent" } : undefined}
     >
-      <div className="mx-auto flex h-full max-w-[1240px] items-center justify-between gap-4 px-5 sm:px-8">
+      <div
+        className={`relative mx-auto flex items-center justify-between gap-4 transition-[margin,height,max-width,padding,background-color,border-color,box-shadow,border-radius] duration-300 ease-out ${
+          overHero
+            ? "h-[72px] max-w-[1240px] rounded-none border border-transparent px-2.5 sm:px-4"
+            : "mt-2 h-14 max-w-[1180px] rounded-2xl border border-rule bg-paper/[0.93] px-2.5 shadow-[0_18px_40px_-28px_rgba(23,27,45,0.6)] sm:px-3.5"
+        }`}
+      >
+        <span
+          aria-hidden="true"
+          className={`scroll-progress pointer-events-none absolute inset-x-5 -bottom-px h-[2px] rounded-full bg-gradient-to-r from-[#4778f5] via-[#7fa2ff] to-[#4ade9b] transition-opacity duration-300 ${
+            overHero ? "opacity-0" : "opacity-100"
+          }`}
+        />
+
         <Link
           href="/"
           aria-label={`${site.name} — home`}
-          className="group flex shrink-0 items-center gap-3"
+          className="group flex min-w-0 shrink-0 items-center gap-2.5 sm:gap-3"
         >
-          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent text-[13px] font-extrabold tracking-[-0.02em] text-white shadow-[0_10px_22px_-10px_rgba(71,120,245,0.9)] transition-transform duration-200 group-hover:scale-105">
+          <span className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#5b8bff] to-[#2f5bd8] text-[13px] font-extrabold tracking-[-0.02em] text-white shadow-[0_10px_22px_-10px_rgba(71,120,245,0.9)] ring-1 ring-white/20 transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-105">
             AS
+            <span
+              aria-hidden="true"
+              className="absolute -bottom-0.5 -right-0.5 flex h-3 w-3 items-center justify-center rounded-full bg-paper"
+            >
+              <span className="h-2 w-2 rounded-full bg-[#22c55e]" />
+            </span>
           </span>
-          <span className="leading-tight">
-            <span className="block text-[15px] font-extrabold tracking-[-0.02em] text-ink">
+          <span className="min-w-0 leading-tight">
+            <span className="block truncate text-[15px] font-extrabold tracking-[-0.02em] text-ink">
               {site.shortName}
             </span>
-            <span className="hidden text-[11px] font-medium text-muted sm:block">
-              Flutter Engineer
+            <span className="block truncate text-[10.5px] font-semibold uppercase tracking-[0.12em] text-accent-text sm:text-[11px]">
+              {site.role}
             </span>
           </span>
         </Link>
 
         <nav
           aria-label="Primary"
-          className="hidden items-center gap-1 rounded-full border border-rule bg-panel/70 p-1.5 lg:flex"
+          className="hidden items-center gap-0.5 rounded-full border border-rule bg-panel/70 p-1 lg:flex"
         >
           {nav.map((item) => {
             const hash = item.href.split("#")[1] ?? "";
@@ -87,13 +105,18 @@ export function SiteHeader() {
                 key={item.href}
                 href={item.href}
                 aria-current={isActive ? "page" : undefined}
-                className={`rounded-full px-4 py-2 text-sm font-semibold transition-colors duration-200 ${
-                  isActive
-                    ? "bg-accent-soft text-accent-text"
-                    : "text-muted hover:text-ink"
+                className={`relative rounded-full px-4 py-2 text-sm font-semibold transition-colors duration-200 ${
+                  isActive ? "text-accent-text" : "text-muted hover:text-ink"
                 }`}
               >
-                {item.label}
+                {isActive && (
+                  <m.span
+                    layoutId="nav-active-pill"
+                    transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                    className="absolute inset-0 rounded-full bg-accent-soft"
+                  />
+                )}
+                <span className="relative">{item.label}</span>
               </Link>
             );
           })}

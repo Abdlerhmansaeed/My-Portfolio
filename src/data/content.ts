@@ -3,9 +3,9 @@ import { AppImages, type AppShot } from "./images";
 export const site = {
   name: "Abdelrhman Saeed Ali",
   shortName: "Abdelrhman Saeed",
-  role: "Flutter engineer",
+  role: "Mobile software engineer",
   location: "Cairo, Egypt",
-  availability: "Open to Flutter roles, contract builds and consulting.",
+  availability: "Open to mobile and full-stack mobile roles, contract builds and consulting.",
   email: "abdelrhmansaeedx@gmail.com",
   phone: "+201025433520",
   whatsappUrl: "https://wa.me/201025433520",
@@ -23,11 +23,11 @@ export const nav = [
 ];
 
 export const hero = {
-  label: "Flutter Engineer",
+  label: "Mobile Software Engineer",
   headline: "Building Mobile Experiences That Matter.",
-  subline: "Flutter engineer · Cairo · Remote worldwide",
+  subline: "Mobile software engineer · Cairo · Remote worldwide",
   intro:
-    "I build, ship and maintain production mobile apps: a three-app delivery ecosystem, a ride-hailing product with live tracking, and open-source work in between. Every project below has a release, a repository or a store listing behind it.",
+    "I build, ship and maintain production mobile apps end to end: Flutter on the client, and Laravel or Java on the backend when a feature needs it. A three-app delivery ecosystem, a food-delivery app with live courier tracking, a ride-hailing product, and open-source work in between. Every project below has a release, a repository or a store listing behind it.",
 };
 
 export type ProjectBadge = "Production release" | "Google Play" | "Open source";
@@ -102,6 +102,40 @@ export const projects: ProjectItem[] = [
       {
         label: "Partner · Google Play",
         href: "https://play.google.com/store/apps/details?id=com.deliveryebnelbald.restaurant",
+      },
+    ],
+  },
+  {
+    slug: "flash",
+    title: "Flash Delivery",
+    domain: "Delivery & Mobility",
+    badge: "Production release",
+    type: "Food delivery",
+    platform: "iOS / Android",
+    image: AppImages.flashLogo,
+    screenshots: AppImages.flashScreenshots,
+    summary:
+      "A food-ordering app that gathers local restaurants and cafes in one place, with photo menus, one-tap ordering and live courier tracking on a map.",
+    role: "Flutter engineer on the customer app",
+    scope: "Customer app",
+    context:
+      "Customers in a smaller city want every restaurant and cafe in one app, a menu they can trust with real photos and prices, and a clear answer to “where is my order?” from the kitchen to the door.",
+    build: [
+      "Restaurant, cafe and menu browsing with photos, prices and categories.",
+      "Cart and checkout flow with promotions and first-order free delivery.",
+      "Live courier tracking on a map with order status notifications.",
+    ],
+    result:
+      "Live on Google Play and the Apple App Store, with regular releases since launch.",
+    tags: ["Flutter", "Google Maps", "Live tracking", "Push notifications"],
+    links: [
+      {
+        label: "Google Play",
+        href: "https://play.google.com/store/apps/details?id=com.flashdelivery.eg",
+      },
+      {
+        label: "App Store",
+        href: "https://apps.apple.com/eg/app/%D9%81%D9%84%D8%A7%D8%B4-flash/id6812806007",
       },
     ],
   },
@@ -336,7 +370,7 @@ export function getProject(slug: string) {
 /** Editorial featured set: the three shipped products highlighted on the home page. */
 export const featuredProjectSlugs = [
   "ebn-el-balad",
-  "bid-go-rides",
+  "flash",
   "super-fitness",
 ] as const;
 
@@ -378,11 +412,11 @@ export const services: ServiceItem[] = [
   {
     title: "Backend and API integration",
     description:
-      "Real-time sync, resilient networking, push notifications and secure authentication.",
+      "Backend features in Laravel or Java, plus real-time sync, resilient networking and secure authentication on the client.",
     deliverables: [
+      "Laravel and Java backend features",
       "Firestore, Realtime Database, Auth and FCM",
       "Dio / Retrofit with token refresh",
-      "Offline-first sync with Hive",
     ],
   },
   {
@@ -423,12 +457,16 @@ export const skillGroups = [
     items: ["Dart", "Flutter", "Kotlin", "Jetpack Compose"],
   },
   {
+    title: "Backend",
+    items: ["Laravel", "Java", "REST APIs", "Deployment & servers"],
+  },
+  {
     title: "State and architecture",
     items: ["Bloc", "Cubit", "Riverpod", "Clean Architecture"],
   },
   {
     title: "Data and networking",
-    items: ["Firebase", "Retrofit", "REST APIs", "Hive", "SQLite"],
+    items: ["Firebase", "Retrofit", "Hive", "SQLite"],
   },
   {
     title: "Delivery",
@@ -449,19 +487,19 @@ export interface ExperienceItem {
 
 export const experiences: ExperienceItem[] = [
   {
-    role: "Flutter Developer",
+    role: "Full Stack Developer",
     company: "Webbing Agency",
     period: "10/2025 — Present",
     current: true,
     type: "work",
     summary:
-      "Building and enhancing high-traffic commercial mobile applications with Clean Architecture and optimised state management.",
+      "Grew the role from Flutter development into backend work: shipping features on both sides of the API and taking them to production.",
     highlights: [
-      "Engineered core modules and state flows using Cubit and BLoC for multi-tenant apps.",
-      "Optimised startup time and reduced memory footprint across active client releases.",
-      "Integrated live tracking and secure payment flows with product and backend teams.",
+      "Added and modified backend features, deployed changes and managed server-side configuration for production releases.",
+      "Defined API contracts with the backend team and proposed practical, technology-agnostic solutions.",
+      "Built core modules and state flows with Cubit and BLoC; integrated live tracking and secure payment flows.",
     ],
-    skills: ["Flutter", "Clean Architecture", "Cubit / Bloc", "REST APIs", "CI/CD"],
+    skills: ["Flutter", "Backend features", "API design", "Deployment", "Cubit / Bloc"],
   },
   {
     role: "Flutter Developer",
@@ -548,7 +586,7 @@ export const stats = [
   {
     value: String(commercialRoleCount).padStart(2, "0"),
     label: "Commercial roles",
-    detail: "Flutter engineering positions since 2025",
+    detail: "Mobile and full-stack engineering roles since 2025",
   },
 ];
 

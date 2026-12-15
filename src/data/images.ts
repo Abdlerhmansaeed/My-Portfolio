@@ -12,6 +12,14 @@ export class AppImages {
   static floweryLogo = "/assets/images/flowery/flowery-logo.png";
   static bidgoUserImage = "/assets/images/BidgoUserImage.png";
   static bidgoDriverImage = "/assets/images/bedgoDriverImage.png";
+  static flashLogo = "/assets/images/flash/flash-logo.webp";
+
+  static flashScreenshots: AppShot[] = [
+    { src: "/assets/images/flash/flash-1.webp", width: 720, height: 1280, label: "Restaurants & cafes" },
+    { src: "/assets/images/flash/flash-2.webp", width: 720, height: 1280, label: "Live order tracking" },
+    { src: "/assets/images/flash/flash-3.webp", width: 720, height: 1280, label: "Full menu with prices" },
+    { src: "/assets/images/flash/flash-4.webp", width: 720, height: 1280, label: "One-tap add to cart" },
+  ];
 
   static ebnElbaladPartnerScreenshots: AppShot[] = [
     {

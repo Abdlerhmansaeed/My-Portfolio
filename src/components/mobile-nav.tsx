@@ -47,7 +47,7 @@ export function MobileNav() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-x-0 bottom-0 top-[72px] z-40 overflow-y-auto bg-paper px-5 pb-10 pt-6"
+            className="fixed inset-0 z-40 overflow-y-auto bg-paper px-5 pb-10 pt-[96px]"
           >
             <nav aria-label="Mobile" className="flex flex-col">
               {nav.map((item, idx) => (

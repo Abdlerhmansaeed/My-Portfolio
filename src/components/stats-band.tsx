@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { currentPosition, stats } from "@/data/content";
-import { Reveal } from "./motion-provider";
+import { CountUp, Reveal } from "./motion-provider";
 
 export function StatsBand() {
   return (
@@ -23,7 +23,7 @@ export function StatsBand() {
                 </dt>
                 <dd>
                   <span className="block text-4xl font-extrabold leading-none tracking-[-0.05em] text-ink sm:text-[2.9rem] lg:text-5xl">
-                    {stat.value}
+                    <CountUp value={stat.value} />
                   </span>
                   <span className="mt-2 block max-w-[30ch] text-xs leading-relaxed text-muted sm:text-[13px]">
                     {stat.detail}
