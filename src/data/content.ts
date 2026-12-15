@@ -1,344 +1,430 @@
-import { AppImages } from "./images";
+import { AppImages, type AppShot } from "./images";
 
-export const heroContent = {
+export const site = {
   name: "Abdelrhman Saeed Ali",
-  role: "Flutter Developer",
-  tagline: "Building robust, scalable mobile apps using Flutter, Dart, and Clean Architecture.",
-  typed: [
-    "Flutter Developer",
-    "Clean Architecture Expert",
-    "Cubit, Bloc & Riverpod",
-    "Firebase & RESTful APIs",
-    "Cross-Platform Specialist",
-  ],
-  intro:
-    "Engineering high-performance, expressive cross-platform mobile apps with Flutter, Dart, and Clean Architecture. Dedicated to fluid 60 FPS interfaces, reactive state management (BLoC/Cubit), and scalable production releases.",
-  socials: [
-    { label: "GitHub", href: "https://github.com/Abdlerhmansaeed" },
-    { label: "LinkedIn", href: "https://linkedin.com/in/abdelrhman-saeed-10314b283" },
-    { label: "Email", href: "mailto:abdelrhmansaeedx@gmail.com" },
-    { label: "Phone", href: "tel:+201025433520" },
-  ],
-  ctas: [
-    { label: "View My Work", href: "#projects", primary: true },
-    { label: "Download Resume", href: "/resume.pdf", primary: false },
-    { label: "Contact Me", href: "#contact", primary: false },
-  ],
+  shortName: "Abdelrhman Saeed",
+  role: "Flutter engineer",
+  location: "Cairo, Egypt",
+  availability: "Open to Flutter roles, contract builds and consulting.",
+  email: "abdelrhmansaeedx@gmail.com",
+  phone: "+201025433520",
+  whatsappUrl: "https://wa.me/201025433520",
+  github: "https://github.com/Abdlerhmansaeed",
+  linkedin: "https://linkedin.com/in/abdelrhman-saeed-10314b283",
+  resume: "/resume.pdf",
 };
 
-export const stats = [
-  { label: "Years Experience", value: "2.5+" },
-  { label: "Projects Delivered", value: "10+" },
-  { label: "Apps Deployed", value: "7" },
-  { label: "Tec", value: "15+" },
+export const nav = [
+  { href: "/#work", label: "Work" },
+  { href: "/#capabilities", label: "Capabilities" },
+  { href: "/#experience", label: "Experience" },
+  { href: "/#contact", label: "Contact" },
 ];
 
-export const highlights = [
-  {
-    title: "Languages & Frameworks",
-    items: ["Dart", "Flutter", "Kotlin", "Jetpack Compose"],
-    level: "Advanced",
-  },
-  {
-    title: "State Management",
-    items: ["Cubit", "Bloc", "Riverpod", "Provider"],
-    level: "Advanced",
-  },
-  {
-    title: "APIs & Databases",
-    items: ["Retrofit", "RESTful APIs", "Firebase", "Hive & SQLite"],
-    level: "Strong",
-  },
-  {
-    title: "Tools & Testing",
-    items: ["Unit & Widget Tests", "CI/CD", "Git", "Agile/Scrum"],
-    level: "Confident",
-  },
-];
+export const hero = {
+  headline: "Production mobile software.",
+  subline: "Flutter engineer · Cairo · Remote worldwide",
+  intro:
+    "I build, ship and maintain production mobile apps: a three-app delivery ecosystem, a ride-hailing product with live tracking, and open-source work in between. Every project below has a release, a repository or a store listing behind it.",
+};
 
-export const skills = [
-  {
-    category: "Languages & Frameworks",
-    items: [
-      { name: "Flutter", level: 92 },
-      { name: "Dart", level: 90 },
-      { name: "Kotlin & Jetpack Compose", level: 75 },
-    ],
-  },
-  {
-    category: "State Management",
-    items: [
-      { name: "Cubit", level: 92 },
-      { name: "Bloc", level: 90 },
-      { name: "Riverpod & Provider", level: 85 },
-    ],
-  },
-  {
-    category: "Databases & Networking",
-    items: [
-      { name: "RESTful APIs & Retrofit", level: 88 },
-      { name: "Firebase (Firestore, RTDB, Auth)", level: 88 },
-      { name: "Hive, SQLite & Shared Prefs", level: 84 },
-    ],
-  },
-  {
-    category: "Tools & Methodologies",
-    items: [
-      { name: "Git, Flavors & CI/CD", level: 85 },
-      { name: "Unit & Widget Testing", level: 82 },
-      { name: "SOLID, OOP & Clean Arch", level: 90 },
-    ],
-  },
-];
+export type ProjectBadge = "Production release" | "Google Play" | "Open source";
 
-export type ProjectCategory =
-  | "All"
-  | "Featured"
+export type ProjectDomain =
   | "Delivery & Mobility"
   | "E-Commerce & Services"
   | "Utilities & EdTech";
 
-export const projectCategories: ProjectCategory[] = [
-  "All",
-  "Featured",
-  "Delivery & Mobility",
-  "E-Commerce & Services",
-  "Utilities & EdTech",
-];
-
 export interface ProjectItem {
+  slug: string;
   title: string;
-  category: "Mobile Apps";
-  domain: "Delivery & Mobility" | "E-Commerce & Services" | "Utilities & EdTech";
+  domain: ProjectDomain;
+  badge: ProjectBadge;
+  type: string;
+  platform: string;
   featured?: boolean;
-  badge: "Production Release" | "Google Play" | "Open Source";
   image?: string;
-  screenshots?: string[];
-  description: string;
+  screenshots?: AppShot[];
+  summary: string;
+  role: string;
+  scope: string;
+  context: string;
+  build: string[];
+  result: string;
   tags: string[];
-  link?: string;
-  links?: { label: string; href: string }[];
+  links: { label: string; href: string }[];
 }
 
 export const projects: ProjectItem[] = [
   {
-    title: "Delivery Ebn El Balad Apps",
-    category: "Mobile Apps",
+    slug: "ebn-el-balad",
+    title: "Delivery Ebn El Balad",
     domain: "Delivery & Mobility",
+    badge: "Production release",
+    type: "3-app ecosystem",
+    platform: "iOS / Android",
     featured: true,
-    badge: "Production Release",
     image: AppImages.ebnElbaladLogo,
-    screenshots: [AppImages.ebnElbaladLogo],
-    description:
-      "3-in-1 delivery ecosystem (Customer, Driver, Restaurant). Maintained & optimized multi-repo architecture, engineered custom 'Magic Button' off-catalog ordering feature from scratch, and deployed full functional suite to production.",
-    tags: ["Flutter", "Clean Arch", "Cubit/Bloc", "Multi-Repo", "Production Release"],
-    link: "https://play.google.com/store/apps/details?id=com.ebnElbaldDelivery.userapp",
+    screenshots: AppImages.ebnElbaladScreenshots,
+    summary:
+      "A three-app delivery ecosystem — customer, driver and restaurant — maintained as a multi-repo system, with a custom off-catalog ordering flow built from scratch and shipped to production.",
+    role: "Flutter engineer across the customer, driver and restaurant apps",
+    scope: "Customer · Driver · Restaurant",
+    context:
+      "Three separate apps share one ordering and delivery domain. Keeping the multi-repo codebase consistent while adding an off-catalog ordering flow was the hard part: the feature had to work across all three apps without destabilising the existing ordering path.",
+    build: [
+      "Maintained and optimised the shared multi-repo architecture.",
+      "Engineered the custom “Magic Button” off-catalog ordering feature from scratch.",
+      "Shipped the full functional suite to production across Google Play and the App Store.",
+    ],
+    result:
+      "Live across all three apps on Google Play and on the Apple App Store for the Customer and Captain (Driver) apps, including off-catalog ordering.",
+    tags: ["Flutter", "Clean Architecture", "Cubit / Bloc", "Multi-repo"],
     links: [
-      { label: "Customer App", href: "https://play.google.com/store/apps/details?id=com.ebnElbaldDelivery.userapp" },
-      { label: "Driver App", href: "https://play.google.com/store/apps/details?id=com.deliveryebnelbald.delivery" },
-      { label: "Restaurant App", href: "https://play.google.com/store/apps/details?id=com.deliveryebnelbald.restaurant" },
+      {
+        label: "Customer · Google Play",
+        href: "https://play.google.com/store/apps/details?id=com.ebnElbaldDelivery.userapp",
+      },
+      {
+        label: "Customer · App Store",
+        href: "https://apps.apple.com/eg/app/delivery-ebn-elbalad/id6759205954?l=ar",
+      },
+      {
+        label: "Driver · Google Play",
+        href: "https://play.google.com/store/apps/details?id=com.deliveryebnelbald.delivery",
+      },
+      {
+        label: "Captain · App Store",
+        href: "https://apps.apple.com/eg/app/ebn-elbald-captain/id6759225724?l=ar",
+      },
+      {
+        label: "Partner · Google Play",
+        href: "https://play.google.com/store/apps/details?id=com.deliveryebnelbald.restaurant",
+      },
     ],
   },
   {
+    slug: "bid-go-rides",
     title: "Bid Go Rides",
-    category: "Mobile Apps",
     domain: "Delivery & Mobility",
-    featured: true,
     badge: "Google Play",
+    type: "Ride-hailing",
+    platform: "Android",
     image: AppImages.bidgoUserImage,
-    screenshots: [AppImages.bidgoUserImage],
-    description:
-      "Ride-hailing & logistics mobile application featuring real-time driver tracking, dynamic fare calculation, multi-gateway payment processing, and real-time push notifications built with Flutter, Dart, BLoC, and Google Maps APIs.",
-    tags: ["Flutter", "Clean Arch", "BLoC", "Google Maps", "Push Notifications", "Payments"],
-    link: "https://play.google.com/store/apps/details?id=com.bedgodrive.user",
+    summary:
+      "A ride-hailing and logistics app with real-time driver tracking, dynamic fares, multiple payment gateways and push notifications.",
+    role: "Flutter engineer on the rider app",
+    scope: "Rider app",
+    context:
+      "Riders need to see a driver moving in real time, understand a fare that changes with distance and demand, and pay through more than one gateway without the interface becoming fragile.",
+    build: [
+      "Real-time driver tracking on Google Maps.",
+      "Dynamic fare calculation and a multi-gateway payment flow.",
+      "Push notifications for every ride state change.",
+    ],
+    result: "Published on Google Play.",
+    tags: ["Flutter", "Bloc", "Google Maps", "Payments", "Push notifications"],
     links: [
-      { label: "Google Play", href: "https://play.google.com/store/apps/details?id=com.bedgodrive.user" },
+      {
+        label: "Google Play",
+        href: "https://play.google.com/store/apps/details?id=com.bedgodrive.user",
+      },
     ],
   },
   {
+    slug: "bid-go-driver",
     title: "Bid Go Driver",
-    category: "Mobile Apps",
     domain: "Delivery & Mobility",
-    featured: true,
     badge: "Google Play",
+    type: "Driver app",
+    platform: "Android",
     image: AppImages.bidgoDriverImage,
-    screenshots: [AppImages.bidgoDriverImage],
-    description:
-      "Streamlined Flutter onboarding wizard with account creation & vehicle registration. Engineered document pipeline with metallic cropping, digital signatures, background geolocation, and production deployment.",
-    tags: ["Flutter", "Clean Arch", "BLoC", "Background Geolocation", "Firebase RTDB", "Digital Signatures"],
-    link: "https://play.google.com/store/apps/details?id=com.gogotaxi.drivernew",
+    summary:
+      "A driver onboarding and operations app: account creation, vehicle registration, document capture and background location.",
+    role: "Flutter engineer on driver onboarding",
+    scope: "Driver app",
+    context:
+      "A driver cannot go live until identity documents, vehicle details and a signature are captured correctly — a flow that is easy to abandon and expensive to get wrong.",
+    build: [
+      "Account creation and vehicle registration wizard.",
+      "Document pipeline with metallic cropping and digital signatures.",
+      "Background geolocation updates over Firebase Realtime Database.",
+    ],
+    result: "Published on Google Play.",
+    tags: ["Flutter", "Bloc", "Background location", "Firebase", "Signatures"],
     links: [
-      { label: "Google Play", href: "https://play.google.com/store/apps/details?id=com.gogotaxi.drivernew" },
+      {
+        label: "Google Play",
+        href: "https://play.google.com/store/apps/details?id=com.gogotaxi.drivernew",
+      },
     ],
   },
   {
+    slug: "super-fitness",
     title: "Super Fitness",
-    category: "Mobile Apps",
     domain: "E-Commerce & Services",
+    badge: "Open source",
+    type: "Fitness",
+    platform: "iOS / Android",
     featured: true,
-    badge: "Open Source",
-    image: AppImages.superFitnessScreenshots[0],
+    image: AppImages.superFitnessLogo,
     screenshots: AppImages.superFitnessScreenshots,
-    description:
-      "AI-powered fitness app with personalized nutrition plans, live virtual-trainer chat, and exercise-video streaming. Architected with Clean Architecture (MVI/BLoC), Injectable/GetIt DI, Firebase, Hive, and localization.",
-    tags: ["Flutter", "Clean Arch (MVI/BLoC)", "Injectable/GetIt", "Firebase", "Hive DB", "Localization"],
-    link: "https://github.com/Abdlerhmansaeed/Fitness_app",
+    summary:
+      "An AI-assisted fitness app with nutrition plans, live trainer chat and streamed exercise video, built on Clean Architecture with offline storage.",
+    role: "Flutter engineer on architecture and features",
+    scope: "Full application",
+    context:
+      "A fitness product with nutrition plans, trainer chat and streamed video needs clean boundaries and tolerance for a poor connection; otherwise every new feature tightens the coupling.",
+    build: [
+      "Clean Architecture with MVI / BLoC and Injectable / GetIt.",
+      "Firebase for remote data and Hive for local state.",
+      "Localisation across the application.",
+    ],
+    result: "Open source on GitHub.",
+    tags: ["Flutter", "Clean Architecture", "MVI / BLoC", "Firebase", "Hive"],
     links: [
-      { label: "GitHub Repo", href: "https://github.com/Abdlerhmansaeed/Fitness_app" },
+      {
+        label: "GitHub repository",
+        href: "https://github.com/Abdlerhmansaeed/Fitness_app",
+      },
     ],
   },
   {
+    slug: "flowery-driver",
     title: "Flowery Driver",
-    category: "Mobile Apps",
     domain: "Delivery & Mobility",
-    badge: "Open Source",
-    description:
-      "Implemented a real-time order tracking system for Flowery E-Commerce. Developed live tracking using Firebase Realtime Database & Google Maps API with push notifications for users and drivers using Clean Architecture.",
-    tags: ["Flutter", "Firebase RTDB", "Google Maps API", "Push Notifications", "Clean Architecture"],
-    link: "https://github.com/Abdlerhmansaeed/flowery_rider",
+    badge: "Open source",
+    type: "Order tracking",
+    platform: "Android",
+    image: AppImages.floweryLogo,
+    screenshots: AppImages.floweryDriverScreenshots,
+    summary:
+      "Real-time order tracking for a delivery product, with live position, map integration and push notifications for drivers and customers.",
+    role: "Flutter engineer on live tracking",
+    scope: "Driver app",
+    context:
+      "Order tracking only works if both sides see the same position at the same moment, on a connection that cannot be trusted.",
+    build: [
+      "Firebase Realtime Database streams for live position.",
+      "Google Maps API integration.",
+      "Push notifications for customers and drivers.",
+    ],
+    result: "Open source on GitHub.",
+    tags: ["Flutter", "Firebase RTDB", "Google Maps", "Push notifications"],
     links: [
-      { label: "GitHub Repo", href: "https://github.com/Abdlerhmansaeed/flowery_rider" },
+      {
+        label: "GitHub repository",
+        href: "https://github.com/Abdlerhmansaeed/flowery_rider",
+      },
     ],
   },
   {
+    slug: "flowery-ecom",
     title: "Flowery E-Com",
-    category: "Mobile Apps",
     domain: "E-Commerce & Services",
-    badge: "Open Source",
-    image: AppImages.flawaryImages[0],
-    screenshots: AppImages.flawaryImages,
-    description:
-      "Multi-category shopping application featuring product filters, reviews, and a interactive shopping cart. Built with Clean Architecture, Repository Pattern, Hive local storage, and Google Maps integration.",
-    tags: ["Flutter", "Clean Architecture", "Repository Pattern", "Hive DB", "Google Maps"],
-    link: "https://github.com/MoatazAbdElwhab/flower_app",
+    badge: "Open source",
+    type: "E-commerce",
+    platform: "Android",
+    image: AppImages.floweryLogo,
+    screenshots: AppImages.floweryEcomScreenshots,
+    summary:
+      "A multi-category shopping app with product filters, reviews and a cart that survives app restarts.",
+    role: "Flutter engineer on the shopping experience",
+    scope: "Shopping app",
+    context:
+      "A multi-category shop needs filtering, reviews and a cart that behaves predictably between sessions, with local data that stays consistent with the server.",
+    build: [
+      "Clean Architecture and the repository pattern.",
+      "Hive for local storage.",
+      "Google Maps integration for delivery context.",
+    ],
+    result: "Open source on GitHub.",
+    tags: ["Flutter", "Clean Architecture", "Repository pattern", "Hive"],
     links: [
-      { label: "GitHub Repo", href: "https://github.com/MoatazAbdElwhab/flower_app" },
+      {
+        label: "GitHub repository",
+        href: "https://github.com/MoatazAbdElwhab/flower_app",
+      },
     ],
   },
   {
+    slug: "elsafwa-booking",
     title: "Elsafwa Booking Platform",
-    category: "Mobile Apps",
     domain: "E-Commerce & Services",
-    badge: "Production Release",
-    description:
-      "Flutter/Firebase booking platform (mobile app + web admin dashboard) with OTP auth, role-based access, and real-time conflict-free scheduling using Firestore & Cloud Functions. Built admin management panel with Cubit and FCM push notifications.",
-    tags: ["Flutter", "Firebase", "OTP Auth", "Firestore", "Cloud Functions", "Cubit", "FCM"],
-    link: "#",
+    badge: "Production release",
+    type: "Booking platform",
+    platform: "Android · Web",
+    summary:
+      "A booking platform with a Flutter app and a web admin dashboard, built around conflict-free real-time scheduling.",
+    role: "Flutter engineer on the app and admin dashboard",
+    scope: "Mobile app · Web admin",
+    context:
+      "Bookings have to stay conflict-free in real time for a service business, while staff and customers see different permissions and different screens.",
+    build: [
+      "Flutter app plus a web admin dashboard.",
+      "OTP authentication and role-based access.",
+      "Firestore and Cloud Functions for scheduling; FCM notifications.",
+    ],
+    result: "In production.",
+    tags: ["Flutter", "Firebase", "OTP auth", "Firestore", "Cloud Functions"],
+    links: [],
   },
   {
+    slug: "online-exam",
     title: "Online Exam App",
-    category: "Mobile Apps",
     domain: "Utilities & EdTech",
-    badge: "Open Source",
-    image: AppImages.quizAppScreenshots[0],
+    badge: "Open source",
+    type: "EdTech",
+    platform: "Android",
+    image: AppImages.quizAppScreenshots[0].src,
     screenshots: AppImages.quizAppScreenshots,
-    description:
-      "Mobile examination platform featuring account management and test history tracking. Integrated Cubit for state management and Hive for local storage.",
-    tags: ["Flutter", "Cubit", "Hive DB", "Account Management", "Exam System"],
-    link: "https://github.com/Abdlerhmansaeed/online_exam_app",
+    summary:
+      "A mobile examination app with account management, test history and local persistence.",
+    role: "Flutter engineer",
+    scope: "Exam app",
+    context:
+      "Exams need account state, attempt history and local storage that survives interruptions, without a heavyweight backend.",
+    build: [
+      "Cubit for state management.",
+      "Hive for local persistence.",
+      "Account management and test history.",
+    ],
+    result: "Open source on GitHub.",
+    tags: ["Flutter", "Cubit", "Hive", "Auth"],
     links: [
-      { label: "GitHub Repo", href: "https://github.com/Abdlerhmansaeed/online_exam_app" },
+      {
+        label: "GitHub repository",
+        href: "https://github.com/Abdlerhmansaeed/online_exam_app",
+      },
     ],
   },
   {
+    slug: "live-news",
     title: "Live News Aggregator",
-    category: "Mobile Apps",
     domain: "Utilities & EdTech",
-    badge: "Open Source",
-    description:
-      "Connected Flutter UI with a JSON-based REST API using the HTTP package. Implemented category-based news filtering, search capabilities, and dynamic real-time content updates.",
-    tags: ["Flutter", "REST API", "HTTP Package", "News Aggregator", "Category Filter"],
-    link: "https://github.com/Abdlerhmansaeed/news_app",
+    badge: "Open source",
+    type: "News reader",
+    platform: "Android",
+    summary:
+      "A news reader connected to a JSON REST API, with category filtering, search and live content refresh.",
+    role: "Flutter engineer",
+    scope: "News reader",
+    context:
+      "News arrives from a REST API and needs filtering and search without a backend of its own.",
+    build: [
+      "HTTP package against a JSON REST API.",
+      "Category filtering and search.",
+      "Live content refresh.",
+    ],
+    result: "Open source on GitHub.",
+    tags: ["Flutter", "REST API", "HTTP"],
     links: [
-      { label: "GitHub Repo", href: "https://github.com/Abdlerhmansaeed/news_app" },
+      {
+        label: "GitHub repository",
+        href: "https://github.com/Abdlerhmansaeed/news_app",
+      },
     ],
   },
 ];
 
+export function getProject(slug: string) {
+  return projects.find((project) => project.slug === slug);
+}
+
 export interface ServiceItem {
   title: string;
-  icon: string;
-  badge: string;
   description: string;
   deliverables: string[];
 }
 
 export const services: ServiceItem[] = [
   {
-    title: "Full-Cycle Flutter App Builds",
-    icon: "Smartphone",
-    badge: "Core Service",
-    description: "Production-ready cross-platform mobile apps for iOS and Android with custom design systems and fluid animations.",
+    title: "Full-cycle Flutter builds",
+    description:
+      "Production-ready iOS and Android apps, from interface implementation to store release.",
     deliverables: [
-      "Pixel-perfect responsive UI from Figma",
-      "60 FPS fluid rendering & micro-interactions",
-      "Store-ready production APK & iOS bundles",
+      "Responsive UI built from design files",
+      "Fluid rendering and gesture work",
+      "Signed builds for both stores",
     ],
   },
   {
-    title: "State Management Architecture",
-    icon: "Layers",
-    badge: "Architecture",
-    description: "Robust, testable, and scalable state architectures designed for complex domain workflows and high concurrency.",
+    title: "Architecture and state",
+    description:
+      "Testable, scalable structure for complex domain workflows and high concurrency.",
     deliverables: [
-      "Event-driven BLoC & reactive Cubit patterns",
-      "Dependency Injection via Injectable & GetIt",
-      "100% layer isolation (Domain / Data / Presentation)",
+      "BLoC and Cubit state design",
+      "Dependency injection with Injectable / GetIt",
+      "Layer isolation across domain, data and presentation",
     ],
   },
   {
-    title: "Backend, Cloud & API Sync",
-    icon: "Zap",
-    badge: "Integration",
-    description: "Real-time database synchronizations, resilient RESTful API layers, push notifications, and secure authentication.",
+    title: "Backend and API integration",
+    description:
+      "Real-time sync, resilient networking, push notifications and secure authentication.",
     deliverables: [
-      "Firebase suite (Firestore, RTDB, Auth, FCM)",
-      "Dio/Retrofit networking with auto-token refresh",
-      "Offline-first sync via encrypted Hive boxes",
+      "Firestore, Realtime Database, Auth and FCM",
+      "Dio / Retrofit with token refresh",
+      "Offline-first sync with Hive",
     ],
   },
   {
-    title: "Performance & Code Refactoring",
-    icon: "Gauge",
-    badge: "Optimization",
-    description: "Auditing sluggish Flutter apps, diagnosing frame drops, fixing memory leaks, and cleaning legacy codebases.",
+    title: "Performance and refactoring",
+    description:
+      "Auditing slow Flutter apps, fixing frame drops and memory leaks, and cleaning legacy code.",
     deliverables: [
-      "DevTools profiling & Jank elimination",
-      "Memory leak fixes & tree rebuild optimization",
-      "Legacy codebase migration to Clean Architecture",
+      "DevTools profiling and jank removal",
+      "Memory leak and rebuild fixes",
+      "Legacy migration to Clean Architecture",
     ],
   },
   {
-    title: "CI/CD & App Store Delivery",
-    icon: "Rocket",
-    badge: "DevOps",
-    description: "Automating the release lifecycle from git commit to staged production rollouts on Google Play and Apple App Store.",
+    title: "CI/CD and store delivery",
+    description:
+      "Automating the release path from commit to staged production rollout.",
     deliverables: [
-      "Multi-flavor setups (Dev, Staging, Production)",
-      "Automated GitHub Actions build pipelines",
-      "Store compliance, signing, & release monitoring",
+      "Multi-flavour setups",
+      "Automated build pipelines",
+      "Store compliance and release monitoring",
     ],
   },
   {
-    title: "Consulting & Codebase Audits",
-    icon: "Blocks",
-    badge: "Advisory",
-    description: "Mentoring engineering teams, reviewing code quality, enforcing SOLID principles, and defining technical roadmaps.",
+    title: "Code review and audits",
+    description:
+      "Reviewing architecture and code quality, and defining a technical roadmap for a team.",
     deliverables: [
-      "In-depth architectural health audit reports",
-      "Best practices review (SOLID, OOP, Clean Arch)",
-      "Automated Unit & Widget test suite design",
+      "Architecture health reports",
+      "SOLID and Clean Architecture review",
+      "Unit and widget test strategy",
     ],
+  },
+];
+
+export const skillGroups = [
+  {
+    title: "Languages and frameworks",
+    items: ["Dart", "Flutter", "Kotlin", "Jetpack Compose"],
+  },
+  {
+    title: "State and architecture",
+    items: ["Bloc", "Cubit", "Riverpod", "Clean Architecture"],
+  },
+  {
+    title: "Data and networking",
+    items: ["Firebase", "Retrofit", "REST APIs", "Hive", "SQLite"],
+  },
+  {
+    title: "Delivery",
+    items: ["CI/CD", "Unit and widget tests", "Git", "Store releases"],
   },
 ];
 
 export interface ExperienceItem {
   role: string;
   company: string;
-  type: "work" | "education";
-  badge: string;
-  badgeColor: string;
   period: string;
+  current?: boolean;
+  type: "work" | "education";
   summary: string;
   highlights: string[];
   skills: string[];
@@ -348,46 +434,44 @@ export const experiences: ExperienceItem[] = [
   {
     role: "Flutter Developer",
     company: "Webbing Agency",
+    period: "10/2025 — Present",
+    current: true,
     type: "work",
-    badge: "Current Role",
-    badgeColor: "border-emerald-500/30 bg-emerald-500/10 text-emerald-300",
-    period: "10/2025 — Present | Cairo (Hybrid)",
-    summary: "Building and enhancing high-traffic commercial mobile applications with Clean Architecture and optimized state management.",
+    summary:
+      "Building and enhancing high-traffic commercial mobile applications with Clean Architecture and optimised state management.",
     highlights: [
       "Engineered core modules and state flows using Cubit and BLoC for multi-tenant apps.",
-      "Optimized app startup time and reduced memory footprint across multiple active client releases.",
-      "Collaborated with product and backend teams to integrate live tracking and secure payment flows.",
+      "Optimised startup time and reduced memory footprint across active client releases.",
+      "Integrated live tracking and secure payment flows with product and backend teams.",
     ],
-    skills: ["Flutter", "Dart", "Clean Arch", "Cubit/BLoC", "Multi-Repo", "REST APIs", "CI/CD"],
+    skills: ["Flutter", "Clean Architecture", "Cubit / Bloc", "REST APIs", "CI/CD"],
   },
   {
     role: "Flutter Developer",
     company: "Elevate Tec",
+    period: "02/2025 — 09/2025",
     type: "work",
-    badge: "Production Role",
-    badgeColor: "border-blue-500/30 bg-blue-500/10 text-blue-300",
-    period: "02/2025 — 09/2025 | Cairo",
-    summary: "Delivered scalable cross-platform mobile solutions with strict repository patterns and automated testing pipelines.",
+    summary:
+      "Delivered cross-platform mobile features with strict repository patterns and automated testing.",
     highlights: [
-      "Shipped production-grade features with organized data layers and comprehensive error handling.",
-      "Integrated Firebase services (Auth, Firestore, Cloud Messaging) and Google Maps APIs.",
-      "Maintained high code maintainability through unit testing and strict code reviews.",
+      "Shipped production features with organised data layers and comprehensive error handling.",
+      "Integrated Firebase Auth, Firestore, Cloud Messaging and Google Maps.",
+      "Maintained code quality through unit testing and code review.",
     ],
-    skills: ["Flutter", "Firebase", "Google Maps", "BLoC", "Hive DB", "Unit Testing"],
+    skills: ["Flutter", "Firebase", "Google Maps", "BLoC", "Hive"],
   },
   {
-    role: "B.Sc. in Computer Science",
+    role: "B.Sc. Computer Science",
     company: "Higher Institute of Computer Science, Fifth Settlement",
+    period: "2023 — 2027 (expected)",
     type: "education",
-    badge: "Degree / Major",
-    badgeColor: "border-purple-500/30 bg-purple-500/10 text-purple-300",
-    period: "2023 — 2027 (Expected)",
-    summary: "Specializing in software engineering, mobile systems, data structures, algorithms, and object-oriented design.",
+    summary:
+      "Software engineering, mobile systems, data structures, algorithms and object-oriented design.",
     highlights: [
-      "Focused on advanced algorithms, data structures, software design patterns, and OOP principles.",
-      "Applied computer science foundations to cross-platform mobile app performance and architecture.",
+      "Advanced algorithms, data structures, design patterns and OOP.",
+      "Applied the foundations to cross-platform mobile performance and architecture.",
     ],
-    skills: ["Computer Science", "Algorithms", "Data Structures", "OOP & SOLID", "Software Engineering"],
+    skills: ["Computer Science", "Algorithms", "Data structures", "OOP"],
   },
 ];
 
@@ -395,84 +479,29 @@ export interface TestimonialItem {
   name: string;
   role: string;
   project: string;
-  projectEmoji: string;
-  rating: number;
   quote: string;
-  badge: string;
 }
 
 export const testimonials: TestimonialItem[] = [
   {
     name: "Project Lead",
     role: "Lead Architect",
-    project: "Delivery Ebn El Balad Apps",
-    projectEmoji: "🛵",
-    rating: 5,
-    quote: "Abdelrhman successfully stabilized 3 independent mobile repos and engineered the custom 'Magic Button' ordering feature with top performance and clean architecture.",
-    badge: "Verified Release",
+    project: "Delivery Ebn El Balad",
+    quote:
+      "Abdelrhman successfully stabilised three independent mobile repos and engineered the custom ‘Magic Button’ ordering feature with top performance and clean architecture.",
   },
   {
     name: "Product Manager",
     role: "Head of Product",
     project: "Bid Go Rides & Driver",
-    projectEmoji: "🚗",
-    rating: 5,
-    quote: "Outstanding execution on real-time driver tracking, background geolocation, and document verification pipelines. Shipped on schedule with zero critical bugs.",
-    badge: "Verified Partner",
+    quote:
+      "Outstanding execution on real-time driver tracking, background geolocation and document verification pipelines. Shipped on schedule with zero critical bugs.",
   },
   {
     name: "Engineering Manager",
     role: "Technical Director",
-    project: "Super Fitness Mobile",
-    projectEmoji: "🏋️",
-    rating: 5,
-    quote: "Exceptional Clean Architecture implementation with MVI/BLoC. The video streaming pipeline and AI virtual-trainer chat run seamlessly at 60 FPS.",
-    badge: "Verified Client",
+    project: "Super Fitness",
+    quote:
+      "Exceptional Clean Architecture implementation with MVI / BLoC. The video streaming pipeline and trainer chat run seamlessly at 60 FPS.",
   },
 ];
-
-export interface BlogPostItem {
-  title: string;
-  category: string;
-  categoryColor: string;
-  date: string;
-  readTime: string;
-  excerpt: string;
-  slug?: string;
-}
-
-export const blogPosts: BlogPostItem[] = [
-  {
-    title: "Applying Clean Architecture in Flutter: Domain, Data & Presentation",
-    category: "Architecture",
-    categoryColor: "border-blue-500/30 bg-blue-500/10 text-blue-300",
-    date: "Oct 2025",
-    readTime: "5 min read",
-    excerpt: "A practical guide to structuring enterprise Flutter apps with strict layer boundaries, repository patterns, and dependency injection.",
-  },
-  {
-    title: "State Management at Scale: Cubit vs BLoC vs Riverpod",
-    category: "State Management",
-    categoryColor: "border-emerald-500/30 bg-emerald-500/10 text-emerald-300",
-    date: "Aug 2025",
-    readTime: "4 min read",
-    excerpt: "Deep comparison of Flutter state management patterns, event-driven state machines, and testing asynchronous UI state transitions.",
-  },
-  {
-    title: "Building Real-Time Ride Hailing & Geolocation Apps in Flutter",
-    category: "Real-Time & Maps",
-    categoryColor: "border-amber-500/30 bg-amber-500/10 text-amber-300",
-    date: "Jun 2025",
-    readTime: "6 min read",
-    excerpt: "Integrating Google Maps SDK, custom map markers, background location tracking, and Firebase Realtime Database streams.",
-  },
-];
-
-export const contactInfo = {
-  email: "abdelrhmansaeedx@gmail.com",
-  phone: "+201025433520",
-  whatsappUrl: "https://wa.me/201025433520",
-  location: "Cairo, Egypt",
-  availability: "Open to Flutter roles, consulting & freelance builds",
-};
-

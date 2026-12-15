@@ -1,47 +1,104 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Archivo, Geist_Mono, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "../components/theme-provider";
+import { MotionProvider } from "../components/motion-provider";
+import { SiteHeader } from "../components/site-header";
+import { SiteFooter } from "../components/site-footer";
+import { site } from "../data/content";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const archivo = Archivo({
+  variable: "--font-archivo",
   subsets: ["latin"],
+  display: "swap",
+});
+
+const instrumentSerif = Instrument_Serif({
+  variable: "--font-instrument-serif",
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+  display: "swap",
 });
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+  display: "swap",
 });
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+
+const description =
+  "Flutter engineer in Cairo. I build, ship and maintain production mobile apps: a three-app delivery ecosystem, ride-hailing with live tracking, and open-source work in between.";
+
 export const metadata: Metadata = {
-  title: "Abdelrhman Saeed Ali | Flutter Developer",
-  description:
-    "Flutter developer specializing in Clean Architecture, Cubit/Bloc, Firebase, and scalable mobile apps.",
-  metadataBase: new URL("https://example.com"),
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: "Abdelrhman Saeed Ali — Flutter engineer",
+    template: "%s — Abdelrhman Saeed Ali",
+  },
+  description,
+  applicationName: "Abdelrhman Saeed Ali",
+  authors: [{ name: site.name, url: siteUrl }],
+  creator: site.name,
+  keywords: [
+    "Flutter developer",
+    "Flutter engineer",
+    "Dart",
+    "Clean Architecture",
+    "BLoC",
+    "mobile apps",
+    "Cairo",
+  ],
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
-    title: "Abdelrhman Saeed Ali | Flutter Developer",
-    description:
-      "Flutter developer specializing in Clean Architecture, Cubit/Bloc, Firebase, and scalable mobile apps.",
-    url: "https://example.com",
-    siteName: "Abdelrhman Saeed Ali",
-    images: [
-      {
-        url: "https://dummyimage.com/1200x630/0f172a/ffffff&text=Abdelrhman+Saeed+Ali",
-        width: 1200,
-        height: 630,
-        alt: "Abdelrhman Saeed Ali portfolio hero",
-      },
-    ],
-    locale: "en_US",
     type: "website",
+    locale: "en_US",
+    url: siteUrl,
+    siteName: site.name,
+    title: "Abdelrhman Saeed Ali — Flutter engineer",
+    description,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Abdelrhman Saeed Ali | Flutter Developer",
-    description:
-      "Flutter developer specializing in Clean Architecture, Cubit/Bloc, Firebase, and scalable mobile apps.",
-    images: ["https://dummyimage.com/1200x630/0f172a/ffffff&text=Abdelrhman+Saeed+Ali"],
+    title: "Abdelrhman Saeed Ali — Flutter engineer",
+    description,
+    images: ["/opengraph-image"],
   },
+};
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#fbf9f5" },
+    { media: "(prefers-color-scheme: dark)", color: "#111114" },
+  ],
+};
+
+const personSchema = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: site.name,
+  jobTitle: "Flutter engineer",
+  email: `mailto:${site.email}`,
+  telephone: site.phone,
+  url: siteUrl,
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Cairo",
+    addressCountry: "EG",
+  },
+  sameAs: [site.github, site.linkedin],
+  knowsAbout: [
+    "Flutter",
+    "Dart",
+    "Clean Architecture",
+    "BLoC",
+    "Firebase",
+    "Mobile application development",
+  ],
 };
 
 export default function RootLayout({
@@ -52,17 +109,29 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen bg-body text-foreground`}
+        className={`${archivo.variable} ${instrumentSerif.variable} ${geistMono.variable} min-h-screen bg-paper text-ink antialiased`}
       >
-        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
-          <div className="relative isolate min-h-screen overflow-hidden">
-            <div className="pointer-events-none absolute inset-0 opacity-40">
-              <div className="absolute -left-32 top-10 h-72 w-72 rounded-full bg-white/10 blur-3xl" />
-              <div className="absolute right-10 top-1/3 h-80 w-80 rounded-full bg-white/5 blur-3xl" />
-              <div className="absolute -right-20 bottom-10 h-64 w-64 rounded-full bg-white/8 blur-3xl" />
-            </div>
-            <div className="relative z-10">{children}</div>
-          </div>
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="light"
+          enableSystem={false}
+          disableTransitionOnChange
+        >
+          <MotionProvider>
+            <script
+              type="application/ld+json"
+              dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
+            />
+            <a
+              href="#main"
+              className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-accent focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:uppercase focus:tracking-widest focus:text-accent-ink"
+            >
+              Skip to content
+            </a>
+            <SiteHeader />
+            <main id="main">{children}</main>
+            <SiteFooter />
+          </MotionProvider>
         </ThemeProvider>
       </body>
     </html>

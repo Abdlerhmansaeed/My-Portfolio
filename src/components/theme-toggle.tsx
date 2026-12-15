@@ -1,34 +1,43 @@
-/* eslint-disable react-hooks/set-state-in-effect */
 "use client";
 
+import { useSyncExternalStore } from "react";
 import { Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
-import { useEffect, useMemo, useState } from "react";
+
+const subscribe = () => () => {};
+const getClientSnapshot = () => true;
+const getServerSnapshot = () => false;
 
 export function ThemeToggle() {
-  const { theme, setTheme, resolvedTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
+  const { resolvedTheme, setTheme } = useTheme();
+  const mounted = useSyncExternalStore(
+    subscribe,
+    getClientSnapshot,
+    getServerSnapshot,
+  );
 
-  const current = useMemo(() => {
-    const value = theme === "system" ? resolvedTheme : theme;
-    return value ?? "light";
-  }, [resolvedTheme, theme]);
-
-  const isDark = current === "dark";
-
-  useEffect(() => {
-    // Defer icon rendering until after mount to avoid hydration mismatch
-    setMounted(true);
-  }, []);
+  const isDark = resolvedTheme === "dark";
+  const label = mounted
+    ? `Switch to ${isDark ? "light" : "dark"} theme`
+    : "Switch theme";
 
   return (
     <button
       type="button"
-      aria-label="Toggle dark mode"
+      aria-label={label}
+      title={label}
       onClick={() => setTheme(isDark ? "light" : "dark")}
-      className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/80 text-black shadow-lg backdrop-blur transition hover:-translate-y-0.5 hover:scale-105 hover:shadow-xl hover:border-white/40 dark:bg-neutral-900/70 dark:text-white"
+      className="flex h-9 w-9 items-center justify-center rounded-full border border-rule bg-panel text-ink transition-colors duration-200 hover:border-accent-text hover:text-accent-text"
     >
-      {!mounted ? <div className="h-5 w-5" /> : isDark ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
+      {mounted ? (
+        isDark ? (
+          <Sun aria-hidden="true" className="h-4 w-4" />
+        ) : (
+          <Moon aria-hidden="true" className="h-4 w-4" />
+        )
+      ) : (
+        <span aria-hidden="true" className="h-4 w-4" />
+      )}
     </button>
   );
 }
