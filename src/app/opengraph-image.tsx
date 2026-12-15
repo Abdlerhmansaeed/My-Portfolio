@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const alt =
-  "Abdelrhman Saeed Ali — Flutter engineer. Production mobile software.";
+  "Abdelrhman Saeed Ali — Flutter engineer. Building mobile experiences that matter.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -15,8 +15,8 @@ export default function OpenGraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#fbf9f5",
-          color: "#16161a",
+          background: "linear-gradient(135deg, #151827 58%, #1c2a55 100%)",
+          color: "#f7f8fc",
           padding: "52px 62px",
           fontFamily: "sans-serif",
         }}
@@ -26,50 +26,50 @@ export default function OpenGraphImage() {
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
-            borderBottom: "1px solid #e4dfd5",
+            borderBottom: "1px solid rgba(255,255,255,0.12)",
             paddingBottom: "20px",
             fontSize: "18px",
             letterSpacing: "2px",
-            color: "#1d4ed8",
+            color: "#9db8ff",
           }}
         >
           <span>ABDELRHMAN SAEED ALI</span>
-          <span>CAIRO · OPEN TO WORK</span>
+          <span>FLUTTER ENGINEER · CAIRO</span>
         </div>
 
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div
             style={{
               display: "flex",
-              fontSize: "90px",
-              fontWeight: 700,
+              fontSize: "84px",
+              fontWeight: 800,
               letterSpacing: "-4px",
-              lineHeight: 1.02,
+              lineHeight: 1.04,
             }}
           >
-            Production
+            Building Mobile
           </div>
           <div
             style={{
               display: "flex",
-              fontSize: "90px",
-              fontWeight: 700,
+              fontSize: "84px",
+              fontWeight: 800,
               letterSpacing: "-4px",
-              lineHeight: 1.02,
-              color: "#1d4ed8",
+              lineHeight: 1.04,
+              color: "#7fa2ff",
             }}
           >
-            mobile software.
+            Experiences That Matter.
           </div>
           <div
             style={{
               display: "flex",
               marginTop: "26px",
               fontSize: "26px",
-              color: "#5d5c66",
+              color: "#b6bfd6",
             }}
           >
-            Flutter engineer · Clean architecture · 60 fps
+            Clean Architecture · Real-time tracking · Store delivery
           </div>
         </div>
 
@@ -77,14 +77,14 @@ export default function OpenGraphImage() {
           style={{
             display: "flex",
             justifyContent: "space-between",
-            borderTop: "1px solid #e4dfd5",
+            borderTop: "1px solid rgba(255,255,255,0.12)",
             paddingTop: "20px",
             fontSize: "18px",
             letterSpacing: "2px",
-            color: "#5d5c66",
+            color: "#9aa3bd",
           }}
         >
-          <span>03 APPS LIVE ON GOOGLE PLAY</span>
+          <span>03 STORE RELEASES</span>
           <span>09 PROJECTS</span>
         </div>
       </div>

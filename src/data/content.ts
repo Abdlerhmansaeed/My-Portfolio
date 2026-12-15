@@ -15,14 +15,16 @@ export const site = {
 };
 
 export const nav = [
-  { href: "/#work", label: "Work" },
-  { href: "/#capabilities", label: "Capabilities" },
+  { href: "/#home", label: "Home" },
+  { href: "/#projects", label: "Projects" },
   { href: "/#experience", label: "Experience" },
+  { href: "/#about", label: "About" },
   { href: "/#contact", label: "Contact" },
 ];
 
 export const hero = {
-  headline: "Production mobile software.",
+  label: "Flutter Engineer",
+  headline: "Building Mobile Experiences That Matter.",
   subline: "Flutter engineer · Cairo · Remote worldwide",
   intro:
     "I build, ship and maintain production mobile apps: a three-app delivery ecosystem, a ride-hailing product with live tracking, and open-source work in between. Every project below has a release, a repository or a store listing behind it.",
@@ -331,6 +333,21 @@ export function getProject(slug: string) {
   return projects.find((project) => project.slug === slug);
 }
 
+/** Editorial featured set: the three shipped products highlighted on the home page. */
+export const featuredProjectSlugs = [
+  "ebn-el-balad",
+  "bid-go-rides",
+  "super-fitness",
+] as const;
+
+export const featuredProjects = featuredProjectSlugs
+  .map((slug) => getProject(slug))
+  .filter((project): project is ProjectItem => Boolean(project));
+
+export const moreProjects = projects.filter(
+  (project) => !(featuredProjectSlugs as readonly string[]).includes(project.slug),
+);
+
 export interface ServiceItem {
   title: string;
   description: string;
@@ -505,3 +522,40 @@ export const testimonials: TestimonialItem[] = [
       "Exceptional Clean Architecture implementation with MVI / BLoC. The video streaming pipeline and trainer chat run seamlessly at 60 FPS.",
   },
 ];
+
+const storeReleaseCount = projects.filter((project) =>
+  project.links.some((link) => /play\.google|apps\.apple/i.test(link.href)),
+).length;
+
+const commercialRoleCount = experiences.filter(
+  (item) => item.type === "work",
+).length;
+
+const currentRole = experiences.find((item) => item.current);
+
+/** Every number here is derived from the real project and experience data. */
+export const stats = [
+  {
+    value: String(projects.length).padStart(2, "0"),
+    label: "Mobile projects",
+    detail: "Store releases, production platforms and open-source apps",
+  },
+  {
+    value: String(storeReleaseCount).padStart(2, "0"),
+    label: "Store releases",
+    detail: "Live on Google Play and the Apple App Store",
+  },
+  {
+    value: String(commercialRoleCount).padStart(2, "0"),
+    label: "Commercial roles",
+    detail: "Flutter engineering positions since 2025",
+  },
+];
+
+export const currentPosition = currentRole
+  ? {
+      role: currentRole.role,
+      company: currentRole.company,
+      period: currentRole.period,
+    }
+  : null;

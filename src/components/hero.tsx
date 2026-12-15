@@ -1,284 +1,219 @@
 "use client";
 
-import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { m } from "motion/react";
-import { ArrowDown, ArrowUpRight, FileText, Sparkles } from "lucide-react";
-import { hero, projects, site } from "@/data/content";
-import { PhoneMockup } from "./phone-mockup";
+import {
+  ArrowDown,
+  FileText,
+  Mail,
+  MapPin,
+  Phone,
+} from "lucide-react";
+import { hero, site } from "@/data/content";
+import { AppImages } from "@/data/images";
+import { DeviceFrame } from "./device-frame";
 
-const heroFeaturedSlugs = [
-  "ebn-el-balad",
-  "super-fitness",
-  "bid-go-rides",
-  "flowery-ecom",
-  "online-exam",
-];
-
-const heroStats = [
-  { value: "03", label: "Live Store Releases" },
-  { value: "09", label: "Shipped mobile apps" },
-  { value: "60 fps", label: "Clean Architecture" },
-];
+const ease = [0.22, 1, 0.36, 1] as const;
 
 export function Hero() {
-  const showcaseProjects = heroFeaturedSlugs
-    .map((slug) => projects.find((item) => item.slug === slug))
-    .filter((item): item is NonNullable<typeof item> => Boolean(item));
-
-  const [selectedSlug, setSelectedSlug] = useState(
-    showcaseProjects[0]?.slug ?? projects[0].slug,
-  );
-  const activeProject =
-    showcaseProjects.find((item) => item.slug === selectedSlug) ?? projects[0];
-  const isLive = activeProject.badge !== "Open source";
-
-  const tabRailRef = useRef<HTMLDivElement>(null);
-  const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
-
-  // Keep the active app tab visible when the rail scrolls horizontally on phones.
-  useEffect(() => {
-    const rail = tabRailRef.current;
-    const tab = tabRefs.current[selectedSlug];
-    if (!rail || !tab || rail.scrollWidth <= rail.clientWidth + 1) return;
-    const left = tab.offsetLeft - (rail.clientWidth - tab.offsetWidth) / 2;
-    const reduced = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-    rail.scrollTo({
-      left: Math.max(0, left),
-      behavior: reduced ? "auto" : "smooth",
-    });
-  }, [selectedSlug]);
-
-  const handleTabKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-    const keys = ["ArrowRight", "ArrowLeft", "Home", "End"];
-    if (!keys.includes(event.key)) return;
-    event.preventDefault();
-
-    const currentIndex = showcaseProjects.findIndex(
-      (item) => item.slug === selectedSlug,
-    );
-    let nextIndex = currentIndex;
-    if (event.key === "ArrowRight") {
-      nextIndex = (currentIndex + 1) % showcaseProjects.length;
-    } else if (event.key === "ArrowLeft") {
-      nextIndex =
-        (currentIndex - 1 + showcaseProjects.length) % showcaseProjects.length;
-    } else if (event.key === "Home") {
-      nextIndex = 0;
-    } else {
-      nextIndex = showcaseProjects.length - 1;
-    }
-
-    const nextProject = showcaseProjects[nextIndex];
-    if (!nextProject) return;
-    setSelectedSlug(nextProject.slug);
-    tabRefs.current[nextProject.slug]?.focus();
-  };
-
   return (
-    <section className="hero-ambient relative overflow-hidden border-b border-rule pt-10 pb-14 sm:pt-14 sm:pb-20">
-      <div className="mx-auto max-w-[1220px] px-5 sm:px-8">
-        <div className="grid items-center gap-12 xl:grid-cols-[minmax(0,1.08fr)_auto] xl:gap-16">
-          <m.div
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <div className="inline-flex items-center gap-2 rounded-full border border-rule bg-panel px-3.5 py-1.5">
-              <Sparkles aria-hidden="true" className="h-3.5 w-3.5 text-warm" />
-              <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-ink">
-                {hero.subline}
-              </span>
-            </div>
+    <section
+      id="home"
+      className="section-dark relative scroll-mt-24 overflow-hidden"
+    >
+      {/* Ambient background: faint editorial grid and a calm blue wash. */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.045)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.045)_1px,transparent_1px)] bg-[size:68px_68px] [mask-image:radial-gradient(ellipse_at_center,black,transparent_78%)]" />
+        <div className="absolute -right-32 top-0 h-[560px] w-[560px] rounded-full bg-[radial-gradient(circle,rgba(71,120,245,0.3),transparent_66%)]" />
+        <div className="absolute -bottom-40 -left-24 h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,rgba(71,120,245,0.12),transparent_66%)]" />
+      </div>
 
-            <h1 className="mt-6 max-w-[13ch] text-[2.75rem] font-semibold leading-[0.98] tracking-[-0.035em] text-ink sm:text-6xl lg:text-[4.5rem]">
-              Production{" "}
-              <span className="font-serif font-normal italic text-accent-text">
-                mobile
-              </span>{" "}
-              software.
-            </h1>
+      <div className="relative mx-auto grid max-w-[1240px] gap-12 px-5 pb-16 pt-12 sm:px-8 sm:pb-20 sm:pt-16 lg:grid-cols-[minmax(0,1.04fr)_minmax(0,0.96fr)] lg:items-center lg:gap-10 lg:pb-24 lg:pt-20">
+        {/* Copy */}
+        <m.div
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, ease }}
+        >
+          <span className="inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.06] px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#c7d2fe]">
+            <span
+              aria-hidden="true"
+              className="h-1.5 w-1.5 rounded-full bg-[#7fa2ff]"
+            />
+            {hero.label}
+          </span>
 
-            <p className="mt-6 max-w-[56ch] text-base leading-relaxed text-muted sm:text-lg">
-              {hero.intro}
-            </p>
+          <h1 className="mt-6 max-w-[14ch] text-balance text-[2.7rem] font-extrabold leading-[1.02] tracking-[-0.04em] text-white sm:text-6xl lg:text-[4.35rem]">
+            Building Mobile Experiences{" "}
+            <span className="text-[#7fa2ff]">That Matter.</span>
+          </h1>
 
-            <div className="mt-8 flex flex-wrap items-center gap-3">
-              <Link
-                href="#contact"
-                className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3.5 text-sm font-medium text-accent-ink transition-transform duration-200 hover:-translate-y-0.5 active:scale-[0.98]"
-              >
-                Start a project
-                <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
-              </Link>
+          <p className="mt-6 max-w-[56ch] text-[0.975rem] leading-[1.75] text-[#b6bfd6] sm:text-lg">
+            {hero.intro}
+          </p>
 
-              <Link
-                href="#work"
-                className="group inline-flex items-center gap-2 rounded-full border border-rule bg-panel px-5 py-3.5 text-sm font-medium text-ink transition-colors duration-200 hover:border-accent-text hover:text-accent-text"
-              >
-                View more successful work
-                <span
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <Link
+              href="#projects"
+              className="group inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3.5 text-sm font-semibold text-white shadow-[0_16px_32px_-14px_rgba(71,120,245,0.95)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-accent-strong active:translate-y-0"
+            >
+              Explore My Projects
+              <ArrowDown
+                aria-hidden="true"
+                className="h-4 w-4 transition-transform duration-200 group-hover:translate-y-0.5"
+              />
+            </Link>
+
+            <a
+              href={site.resume}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-6 py-3.5 text-sm font-semibold text-white transition-colors duration-200 hover:border-white/30 hover:bg-white/10"
+            >
+              <FileText aria-hidden="true" className="h-4 w-4" />
+              View Resume
+            </a>
+          </div>
+
+          <div className="mt-10 border-t border-white/10 pt-6">
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-2.5 text-[13px] text-[#aeb7cf]">
+              <span className="inline-flex items-center gap-2">
+                <MapPin
                   aria-hidden="true"
-                  className="relative flex h-5 w-5 items-center justify-center overflow-hidden rounded-full bg-surface text-ink transition-colors duration-200 group-hover:bg-accent-soft group-hover:text-accent-text"
-                >
-                  <ArrowDown className="h-3.5 w-3.5 transition-transform duration-300 ease-out group-hover:translate-y-4" />
-                  <ArrowDown className="absolute h-3.5 w-3.5 -translate-y-4 transition-transform duration-300 ease-out group-hover:translate-y-0" />
-                </span>
-              </Link>
-
+                  className="h-4 w-4 text-[#7fa2ff]"
+                />
+                Cairo, Egypt · Remote worldwide
+              </span>
               <a
-                href={site.resume}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full px-4 py-3 text-sm font-medium text-muted transition-colors duration-200 hover:text-ink"
+                href={`mailto:${site.email}`}
+                className="inline-flex items-center gap-2 transition-colors duration-200 hover:text-white"
               >
-                <FileText aria-hidden="true" className="h-4 w-4" />
-                Résumé
+                <Mail aria-hidden="true" className="h-4 w-4 text-[#7fa2ff]" />
+                {site.email}
+              </a>
+              <a
+                href={`tel:${site.phone}`}
+                className="inline-flex items-center gap-2 transition-colors duration-200 hover:text-white"
+              >
+                <Phone aria-hidden="true" className="h-4 w-4 text-[#7fa2ff]" />
+                {site.phone}
               </a>
             </div>
 
-            <dl className="mt-10 grid grid-cols-3 gap-3 border-t border-rule pt-6 sm:gap-6">
-              {heroStats.map((stat) => (
-                <div
-                  key={stat.label}
-                  className="rounded-2xl border border-rule bg-panel p-3.5 sm:p-4"
-                >
-                  <dt className="font-mono text-[10px] uppercase tracking-[0.1em] text-muted">
-                    {stat.label}
-                  </dt>
-                  <dd className="mt-1.5 text-xl font-semibold tracking-tight text-ink sm:text-2xl">
-                    {stat.value}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </m.div>
+            <p className="mt-3.5 inline-flex items-center gap-2 text-xs text-[#8f99b5]">
+              <span aria-hidden="true" className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-pulse rounded-full bg-[#4ade9b] opacity-60" />
+                <span className="relative h-2 w-2 rounded-full bg-[#4ade9b]" />
+              </span>
+              {site.availability}
+            </p>
+          </div>
+        </m.div>
 
+        {/* Three-device composition */}
+        <m.div
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.65, delay: 0.12, ease }}
+          className="relative mx-auto h-[425px] w-full max-w-[560px] sm:h-[530px] lg:h-[590px]"
+          role="img"
+          aria-label="Delivery Ebn El Balad, Bid Go Rides and Super Fitness apps shown on three smartphone mockups"
+        >
+          {/* Calm halo behind the centre device */}
+          <div
+            aria-hidden="true"
+            className="absolute left-1/2 top-[8%] h-[76%] w-[68%] -translate-x-1/2 rounded-full bg-[radial-gradient(circle_at_50%_40%,rgba(71,120,245,0.34),rgba(71,120,245,0)_68%)]"
+          />
+
+          {/* Bid Go Rides — logo-only app, shown as an honest branded splash */}
           <m.div
-            initial={{ opacity: 0, y: 22 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{
-              duration: 0.52,
-              delay: 0.1,
-              ease: [0.22, 1, 0.36, 1],
-            }}
-            className="flex min-w-0 flex-col items-center"
+            initial={{ opacity: 0, x: -18, rotate: -10 }}
+            animate={{ opacity: 1, x: 0, rotate: -8 }}
+            transition={{ duration: 0.6, delay: 0.28, ease }}
+            className="absolute left-[1%] top-[16%] z-10 w-[37%] max-w-[196px] sm:left-[4%]"
           >
-            <div
-              ref={tabRailRef}
-              role="tablist"
-              aria-label="Preview featured mobile apps"
-              onKeyDown={handleTabKeyDown}
-              className="no-scrollbar mb-4 flex w-full max-w-full snap-x items-center gap-1 overflow-x-auto rounded-2xl border border-rule bg-panel p-1.5 sm:w-auto sm:flex-wrap sm:justify-center sm:overflow-visible"
-            >
-              {showcaseProjects.map((item) => {
-                const active = item.slug === activeProject.slug;
-                return (
-                  <button
-                    key={item.slug}
-                    ref={(node) => {
-                      tabRefs.current[item.slug] = node;
-                    }}
-                    id={`hero-app-tab-${item.slug}`}
-                    role="tab"
-                    type="button"
-                    aria-selected={active}
-                    aria-controls="hero-app-stage"
-                    tabIndex={active ? 0 : -1}
-                    onClick={() => setSelectedSlug(item.slug)}
-                    className={`relative shrink-0 snap-start whitespace-nowrap rounded-xl px-3 py-1.5 text-xs font-medium transition-colors duration-200 ${
-                      active
-                        ? "text-accent-ink"
-                        : "text-muted hover:bg-surface hover:text-ink"
-                    }`}
-                  >
-                    {active && (
-                      <m.span
-                        layoutId="hero-phone-tab"
-                        transition={{
-                          type: "spring",
-                          stiffness: 420,
-                          damping: 32,
-                        }}
-                        className="absolute inset-0 rounded-xl bg-accent"
-                      />
-                    )}
-                    <span className="relative z-10">{item.title}</span>
-                  </button>
-                );
-              })}
-            </div>
-
-            <div
-              id="hero-app-stage"
-              role="tabpanel"
-              aria-labelledby={`hero-app-tab-${activeProject.slug}`}
-              className="flex w-full flex-col items-center"
-            >
-              <div className="mb-3 flex w-full max-w-[420px] items-center justify-between gap-2 px-0.5">
-                <m.div
-                  key={activeProject.slug}
-                  initial={{ opacity: 0, y: 6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{
-                    duration: 0.22,
-                    ease: [0.22, 1, 0.36, 1],
-                  }}
-                  className="flex min-w-0 items-center gap-2"
-                >
-                  <span
-                    className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.08em] ${
-                      isLive
-                        ? "bg-live-soft text-live"
-                        : "bg-surface text-muted"
-                    }`}
-                  >
-                    <span
-                      aria-hidden="true"
-                      className={`h-1.5 w-1.5 rounded-full ${
-                        isLive ? "bg-live" : "bg-muted"
-                      }`}
-                    />
-                    {activeProject.badge}
-                  </span>
-                  <span className="meta hidden truncate sm:inline">
-                    {activeProject.type}
-                  </span>
-                </m.div>
-
-                <Link
-                  href={`/work/${activeProject.slug}`}
-                  className="group inline-flex shrink-0 items-center gap-1 rounded font-mono text-[11px] uppercase tracking-[0.1em] text-accent-text underline-offset-4 transition-opacity hover:underline hover:opacity-90"
-                >
-                  Case study
-                  <ArrowUpRight
-                    aria-hidden="true"
-                    className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+            <DeviceFrame className="w-full">
+              <div className="flex h-full w-full flex-col items-center justify-center bg-[radial-gradient(circle_at_50%_18%,#3155c9_0%,#151827_68%)] px-3 text-center">
+                <div className="relative h-[22%] w-[34%] overflow-hidden rounded-[26%] shadow-[0_10px_24px_-6px_rgba(0,0,0,0.7)] ring-1 ring-white/20">
+                  <Image
+                    src={AppImages.bidgoUserImage}
+                    alt=""
+                    fill
+                    sizes="96px"
+                    className="object-cover"
                   />
-                </Link>
+                </div>
+                <p className="mt-3 text-[0.68rem] font-bold tracking-tight text-white sm:text-sm">
+                  Bid Go Rides
+                </p>
+                <p className="mt-1 text-[0.5rem] uppercase tracking-[0.18em] text-white/55 sm:text-[0.58rem]">
+                  Ride-hailing
+                </p>
               </div>
-
-              <PhoneMockup
-                project={activeProject}
-                showOverlayNav={false}
-                showCaseLink={false}
-                layoutScope="hero"
-                footerMeta
-              />
-
-              <p className="meta mt-4 text-center">
-                Swipe inside the phone to step through screens
-              </p>
-
-              <p role="status" aria-live="polite" className="sr-only">
-                Now previewing {activeProject.title}: {activeProject.type},{" "}
-                {activeProject.badge}.
-              </p>
+            </DeviceFrame>
+            <div className="absolute -bottom-4 left-1/2 z-30 hidden -translate-x-1/2 items-center gap-1.5 whitespace-nowrap rounded-full border border-white/10 bg-[#1b2138]/95 px-2.5 py-1.5 text-[10px] font-medium text-white shadow-[0_14px_28px_-12px_rgba(0,0,0,0.8)] sm:inline-flex">
+              <span className="relative h-4 w-4 overflow-hidden rounded-[5px]">
+                <Image
+                  src={AppImages.bidgoUserImage}
+                  alt=""
+                  fill
+                  sizes="16px"
+                  className="object-cover"
+                />
+              </span>
+              Bid Go Rides
             </div>
           </m.div>
-        </div>
+
+          {/* Delivery Ebn El Balad — front and centre */}
+          <div className="absolute left-1/2 top-[4%] z-20 w-[45%] max-w-[242px] -translate-x-1/2">
+            <DeviceFrame
+              src="/assets/images/showcase/ebn-el-balad-home.webp"
+              alt=""
+              priority
+              sizes="(max-width: 640px) 180px, 242px"
+            />
+            <div className="absolute -bottom-4 left-1/2 z-30 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full border border-white/10 bg-[#1b2138]/95 px-3 py-2 text-[11px] font-medium text-white shadow-[0_16px_32px_-12px_rgba(0,0,0,0.85)] sm:text-xs">
+              <span className="relative h-5 w-5 overflow-hidden rounded-md bg-white">
+                <Image
+                  src={AppImages.ebnElbaladLogo}
+                  alt=""
+                  fill
+                  sizes="20px"
+                  className="object-contain"
+                />
+              </span>
+              Delivery Ebn El Balad
+            </div>
+          </div>
+
+          {/* Super Fitness — right */}
+          <m.div
+            initial={{ opacity: 0, x: 18, rotate: 10 }}
+            animate={{ opacity: 1, x: 0, rotate: 8 }}
+            transition={{ duration: 0.6, delay: 0.28, ease }}
+            className="absolute right-[1%] top-[16%] z-10 w-[37%] max-w-[196px] sm:right-[4%]"
+          >
+            <DeviceFrame
+              src="/assets/images/fitness/app-tour-gym.webp"
+              alt=""
+              sizes="(max-width: 640px) 140px, 196px"
+            />
+            <div className="absolute -bottom-4 left-1/2 z-30 hidden -translate-x-1/2 items-center gap-1.5 whitespace-nowrap rounded-full border border-white/10 bg-[#1b2138]/95 px-2.5 py-1.5 text-[10px] font-medium text-white shadow-[0_14px_28px_-12px_rgba(0,0,0,0.8)] sm:inline-flex">
+              <span className="relative h-4 w-4 overflow-hidden rounded-[5px] bg-white">
+                <Image
+                  src={AppImages.superFitnessLogo}
+                  alt=""
+                  fill
+                  sizes="16px"
+                  className="object-contain"
+                />
+              </span>
+              Super Fitness
+            </div>
+          </m.div>
+        </m.div>
       </div>
     </section>
   );

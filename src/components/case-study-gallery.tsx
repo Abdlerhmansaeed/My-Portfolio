@@ -54,11 +54,13 @@ export function CaseStudyGallery({ project }: CaseStudyGalleryProps) {
   const portraitGrid = screenshots[0].height > screenshots[0].width;
 
   return (
-    <section className="mt-14">
+    <section className="mt-16">
       <div className="flex flex-col gap-4 border-b border-rule pb-5 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="meta text-accent-text">Visual Evidence</p>
-          <h2 className="mt-1.5 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
+          <p className="meta font-semibold text-accent-text">
+            Visual evidence
+          </p>
+          <h2 className="mt-2 text-2xl font-extrabold tracking-[-0.03em] text-ink sm:text-3xl">
             Screen archive
           </h2>
         </div>
@@ -164,7 +166,7 @@ export function CaseStudyGallery({ project }: CaseStudyGalleryProps) {
                     href={shot.src}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group flex flex-col overflow-hidden rounded-2xl border border-rule bg-panel transition-transform duration-200 hover:-translate-y-0.5 hover:border-accent-text"
+                    className="group flex flex-col overflow-hidden rounded-2xl border border-rule bg-panel transition-all duration-200 hover:-translate-y-0.5 hover:border-accent/40 hover:shadow-[0_22px_44px_-32px_rgba(23,27,45,0.45)]"
                   >
                     <Image
                       src={shot.src}

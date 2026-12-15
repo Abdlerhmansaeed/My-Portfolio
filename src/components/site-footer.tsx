@@ -1,36 +1,59 @@
 import Link from "next/link";
-import { ArrowUp, FileText, Github, Linkedin, Mail } from "lucide-react";
+import {
+  ArrowUp,
+  FileText,
+  Github,
+  Linkedin,
+  Mail,
+  MessageCircle,
+  Phone,
+} from "lucide-react";
 import { nav, site } from "@/data/content";
+
+const connectLinks = [
+  { href: site.github, label: "GitHub", icon: Github, external: true },
+  { href: site.linkedin, label: "LinkedIn", icon: Linkedin, external: true },
+  { href: `mailto:${site.email}`, label: "Email", icon: Mail, external: false },
+  {
+    href: site.whatsappUrl,
+    label: "WhatsApp",
+    icon: MessageCircle,
+    external: true,
+  },
+  { href: `tel:${site.phone}`, label: "Phone", icon: Phone, external: false },
+  { href: site.resume, label: "Résumé", icon: FileText, external: true },
+];
 
 export function SiteFooter() {
   return (
-    <footer className="mt-24 border-t border-rule bg-surface sm:mt-32">
-      <div className="mx-auto max-w-[1220px] px-5 py-12 sm:px-8">
-        <div className="flex flex-col gap-10 sm:flex-row sm:items-start sm:justify-between">
-          <div>
-            <div className="flex items-center gap-3">
-              <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-accent font-mono text-xs font-semibold text-accent-ink">
+    <footer className="border-t border-rule bg-paper">
+      <div className="mx-auto max-w-[1240px] px-5 py-10 sm:px-8 sm:py-12">
+        <div className="flex flex-col gap-9 lg:flex-row lg:items-start lg:justify-between">
+          <div className="max-w-sm">
+            <Link href="/" className="inline-flex items-center gap-3">
+              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-accent text-xs font-extrabold text-white">
                 AS
               </span>
-              <p className="text-base font-semibold tracking-tight text-ink">
+              <span className="text-base font-extrabold tracking-[-0.02em] text-ink">
                 {site.name}
-              </p>
-            </div>
-            <p className="mt-2 text-sm text-muted">
+              </span>
+            </Link>
+            <p className="mt-3 text-sm text-muted">
               {site.role} · {site.location}
             </p>
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted">
+            <p className="mt-2 text-sm leading-relaxed text-muted">
               {site.availability}
             </p>
           </div>
 
-          <div className="flex flex-col gap-8 sm:flex-row sm:gap-16">
+          <div className="grid grid-cols-2 gap-8 sm:grid-cols-[auto_auto] sm:gap-16">
             <nav aria-label="Footer" className="flex flex-col gap-2.5">
+              <p className="meta mb-1">Navigate</p>
               {nav.map((item) => (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="text-sm text-muted transition-colors duration-200 hover:text-accent-text"
+                  className="w-fit text-sm font-medium text-muted transition-colors duration-200 hover:text-accent-text"
                 >
                   {item.label}
                 </Link>
@@ -38,53 +61,36 @@ export function SiteFooter() {
             </nav>
 
             <div className="flex flex-col gap-2.5">
-              <a
-                href={site.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-sm text-muted transition-colors duration-200 hover:text-accent-text"
-              >
-                <Github aria-hidden="true" className="h-4 w-4" />
-                GitHub
-              </a>
-              <a
-                href={site.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-sm text-muted transition-colors duration-200 hover:text-accent-text"
-              >
-                <Linkedin aria-hidden="true" className="h-4 w-4" />
-                LinkedIn
-              </a>
-              <a
-                href={`mailto:${site.email}`}
-                className="inline-flex items-center gap-2 text-sm text-muted transition-colors duration-200 hover:text-accent-text"
-              >
-                <Mail aria-hidden="true" className="h-4 w-4" />
-                Email
-              </a>
-              <a
-                href={site.resume}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-sm text-muted transition-colors duration-200 hover:text-accent-text"
-              >
-                <FileText aria-hidden="true" className="h-4 w-4" />
-                Résumé
-              </a>
+              <p className="meta mb-1">Connect</p>
+              {connectLinks.map((link) => {
+                const Icon = link.icon;
+                return (
+                  <a
+                    key={link.label}
+                    href={link.href}
+                    {...(link.external
+                      ? { target: "_blank", rel: "noopener noreferrer" }
+                      : {})}
+                    className="inline-flex w-fit items-center gap-2 text-sm font-medium text-muted transition-colors duration-200 hover:text-accent-text"
+                  >
+                    <Icon aria-hidden="true" className="h-3.5 w-3.5" />
+                    {link.label}
+                  </a>
+                );
+              })}
             </div>
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col gap-3 border-t border-rule pt-6 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-9 flex flex-col gap-3 border-t border-rule pt-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="meta">
             © {new Date().getFullYear()} {site.name}
           </p>
-          <div className="flex items-center gap-6">
+          <div className="flex flex-wrap items-center gap-5">
             <span className="meta">Built with Next.js &amp; Motion</span>
             <a
               href="#top"
-              className="meta inline-flex items-center gap-1.5 rounded-full border border-rule bg-panel px-3 py-1.5 text-ink transition-colors hover:border-accent-text hover:text-accent-text"
+              className="inline-flex items-center gap-1.5 rounded-full border border-rule bg-panel px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.1em] text-ink transition-colors duration-200 hover:border-accent/40 hover:text-accent-text"
             >
               Back to top
               <ArrowUp aria-hidden="true" className="h-3 w-3" />
